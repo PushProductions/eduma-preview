@@ -1,0 +1,1571 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Eduma Personalized Language Curriculum 窶・Full Interactive Preview</title>
+	<link rel="stylesheet" href="./style.css" />
+	<style>
+		body {
+			margin: 0;
+			background: #f8fafc;
+			font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", "Microsoft YaHei", sans-serif;
+			color: #0f172a;
+		}
+		.container {
+			max-width: 1180px;
+			margin: 0 auto;
+			padding: 0 20px;
+		}
+		.sim-bar {
+			background: #0f172a;
+			color: #fff;
+			padding: 12px 0;
+			border-bottom: 3px solid #ffb606;
+			position: sticky;
+			top: 0;
+			z-index: 100;
+			box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+		}
+		.sim-bar__inner {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px;
+		}
+		.sim-nav-tabs {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 6px;
+		}
+		.sim-tab-btn {
+			background: #1e293b;
+			color: #cbd5e1;
+			border: 1px solid #334155;
+			padding: 7px 13px;
+			border-radius: 8px;
+			font-size: 13px;
+			font-weight: 700;
+			cursor: pointer;
+			transition: all 0.15s ease;
+		}
+		.sim-tab-btn.active {
+			background: #ffb606;
+			color: #0f172a;
+			border-color: #ffb606;
+		}
+		.sim-controls {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 8px;
+		}
+		.sim-select {
+			background: #1e293b;
+			color: #fff;
+			border: 1px solid #334155;
+			border-radius: 8px;
+			padding: 7px 11px;
+			font-size: 13px;
+			font-weight: 600;
+			cursor: pointer;
+		}
+		.eduma-mock-header {
+			background: #fff;
+			border-bottom: 1px solid #e2e8f0;
+			padding: 14px 0;
+		}
+		.eduma-mock-header__inner {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: space-between;
+			gap: 10px;
+		}
+		.eduma-logo {
+			font-size: 20px;
+			font-weight: 800;
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			cursor: pointer;
+		}
+		.eduma-logo span {
+			background: #ffb606;
+			color: #0f172a;
+			width: 32px;
+			height: 32px;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			border-radius: 8px;
+		}
+		.eduma-user-chip {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			font-size: 13px;
+			font-weight: 600;
+			background: #f1f5f9;
+			padding: 6px 14px;
+			border-radius: 999px;
+		}
+		.teacher-panel {
+			display: none;
+			background: #fff;
+			border: 2px solid #0f172a;
+			border-radius: 16px;
+			padding: 24px;
+			margin: 24px auto;
+			box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+		}
+		.teacher-panel.visible {
+			display: block;
+		}
+		.teacher-grid {
+			display: grid;
+			grid-template-columns: 1fr 1.4fr;
+			gap: 24px;
+		}
+		@media (max-width: 900px) {
+			.teacher-grid {
+				grid-template-columns: 1fr;
+			}
+		}
+		.field-group {
+			margin-bottom: 14px;
+		}
+		.field-group label {
+			display: block;
+			font-size: 12px;
+			font-weight: 700;
+			margin-bottom: 5px;
+			color: #334155;
+		}
+		.field-input {
+			width: 100%;
+			padding: 8px 11px;
+			border: 1px solid #cbd5e1;
+			border-radius: 8px;
+			font-size: 13px;
+			box-sizing: border-box;
+		}
+		.admin-table {
+			width: 100%;
+			border-collapse: collapse;
+			font-size: 12px;
+		}
+		.admin-table th, .admin-table td {
+			padding: 8px 9px;
+			border-bottom: 1px solid #e2e8f0;
+			text-align: left;
+		}
+		.admin-table th {
+			background: #f8fafc;
+			font-weight: 700;
+			color: #475569;
+		}
+		.row-excluded {
+			opacity: 0.48;
+			text-decoration: line-through;
+			background: #fef2f2;
+		}
+	</style>
+</head>
+<body>
+
+	<!-- Top Navigation & Simulation Bar -->
+	<div class="sim-bar">
+		<div class="container sim-bar__inner">
+			<div class="sim-nav-tabs">
+				<button type="button" class="sim-tab-btn" data-view="landing" id="tabLanding">1. 匠 Welcome & Login Page</button>
+				<button type="button" class="sim-tab-btn active" data-view="portal" id="tabPortal">2. 答 Student Curriculum Portal</button>
+				<button type="button" class="sim-tab-btn" data-view="lesson" id="tabLesson">3. 而 Lesson & Homework View</button>
+			</div>
+			<div class="sim-controls">
+				<select id="studentSelector" class="sim-select" aria-label="Select Student Profile">
+					<option value="kenji">側 Kenji Sato 窶・English Express (譌･譛ｬ隱・UI)</option>
+					<option value="meilin">側 Mei Lin 窶・English Express (荳ｭ譁・UI)</option>
+					<option value="alex">側 Alex Carter 窶・Learning Japanese with ShuShu (EN UI)</option>
+				</select>
+				<button type="button" id="toggleTeacherBtn" class="sim-tab-btn">
+					笞呻ｸ・Teacher Customizer
+				</button>
+			</div>
+		</div>
+	</div>
+
+	<!-- Site Header -->
+	<header class="eduma-mock-header">
+		<div class="container eduma-mock-header__inner">
+			<div class="eduma-logo" onclick="switchView('landing')">
+				<span>E</span>
+				<div>Eduma Language Academy</div>
+			</div>
+			<div class="eduma-user-chip" id="headerUserChip">
+				側 Kenji Sato
+			</div>
+		</div>
+	</header>
+
+	<!-- Collapsible Teacher Customizer Drawer -->
+	<div class="container">
+		<section id="teacherPanel" class="teacher-panel">
+			<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:12px; margin-bottom:18px; gap:8px;">
+				<div>
+					<h2 style="margin:0; font-size:18px;">ｧ鯛昨沛ｫ Teacher Curriculum Customizer (WordPress Admin Preview)</h2>
+					<p style="margin:3px 0 0; font-size:12px; color:#64748b;">
+						Hide/exempt core lessons, mark items completed, or attach custom bonus modules for this student.
+					</p>
+				</div>
+				<span style="background:#dbeafe; color:#1e40af; font-size:12px; font-weight:700; padding:5px 12px; border-radius:999px;" id="editingStudentBadge">
+					Editing: Kenji Sato
+				</span>
+			</div>
+
+			<div class="teacher-grid">
+				<div>
+					<div class="field-group">
+						<label>Assigned Program Profile</label>
+						<select id="adminProgram" class="field-input">
+							<option value="english_express">English Express (Japanese & Chinese learners)</option>
+							<option value="japanese_shushu">Learning Japanese with ShuShu (English speakers)</option>
+						</select>
+					</div>
+					<div class="field-group">
+						<label>Student Portal Interface Language</label>
+						<select id="adminLang" class="field-input">
+							<option value="ja">譌･譛ｬ隱・(Japanese)</option>
+							<option value="zh">荳ｭ譁・(Chinese)</option>
+							<option value="en">English</option>
+						</select>
+					</div>
+					<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+						<div class="field-group">
+							<label>Start Date</label>
+							<input type="date" id="adminStartDate" class="field-input" />
+						</div>
+						<div class="field-group">
+							<label>Pace / Special Needs Tag</label>
+							<input type="text" id="adminPace" class="field-input" />
+						</div>
+					</div>
+					<div class="field-group">
+						<label>Personalized Teacher Note / Study Plan</label>
+						<textarea id="adminNotes" rows="3" class="field-input"></textarea>
+					</div>
+
+					<div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; padding:12px; margin-top:12px;">
+						<h4 style="margin:0 0 8px; font-size:13px; color:#065f46;">筐・Add Custom Element for This Student</h4>
+						<div class="field-group" style="margin-bottom:6px;">
+							<input type="text" id="newCustomTitle" class="field-input" placeholder="e.g., Special R/L Pronunciation Audio Drill" />
+						</div>
+						<div class="field-group" style="margin-bottom:8px;">
+							<input type="text" id="newCustomNote" class="field-input" placeholder="Personal instruction (e.g., Practice 5 mins daily)" />
+						</div>
+						<button type="button" id="addCustomBtn" class="eduma-btn-lesson" style="border:none; cursor:pointer; background:#059669;">
+							+ Add to Student's Curriculum
+						</button>
+						<div id="adminCustomList" style="margin-top:10px;"></div>
+					</div>
+				</div>
+
+				<div>
+					<label style="display:block; font-size:12px; font-weight:700; margin-bottom:6px; color:#334155;">
+						Core Curriculum Checklist (Check "Hide/Remove" to exempt a lesson for this student)
+					</label>
+					<div id="adminCoreChecklist"></div>
+				</div>
+			</div>
+		</section>
+	</div>
+
+	<!-- Dynamic View Mount -->
+	<div id="appMount"></div>
+
+	<script>
+		const PROGRAMS = {
+			english_express: {
+				id: 'english_express',
+				name: 'English Express',
+				tagline: 'Accelerated English Fluency for Japanese & Chinese Learners',
+				target_audience: 'Japanese & Chinese speakers learning English',
+				modules: [
+					{
+						id: 'ee_mod_1',
+						title: 'Module 1: Natural Pronunciation, Rhythm & Everyday Confidence',
+						items: [
+							{
+								id: 'ee_101',
+								title: '1.1 English Stress-Timed Rhythm & Linking Sounds',
+								type: 'lesson',
+								duration: '25 min',
+								summary: 'Master how native English speakers connect words together ("want to" -> "wanna", "check it out" -> "che-ki-tout") and stress key content words.',
+								shadowing_text: 'I would like to check it out as soon as possible. Could you tell me when the next train leaves?',
+								shadowing_lang: 'en-US',
+								key_points: [
+									'Content words (nouns, main verbs, adjectives) carry the beat.',
+									'Function words (to, for, of, at) reduce to the soft schwa /ﾉ・ sound.',
+									'Consonant-to-vowel linking makes your speech flow without choppy pauses.'
+								],
+								vocab: [
+									{ term: 'check it out', phonetic: '/tﾊλ嫐 ﾉｪt aﾊ閣/', ja: '隱ｿ縺ｹ縺ｦ縺ｿ繧九・遒ｺ隱阪☆繧・, zh: '蜴ｻ逵狗恚 / 譽譟･荳荳・, en: 'To examine or look at something with interest', example: 'Let窶冱 check it out after lunch!' },
+									{ term: 'as soon as possible', phonetic: '/ﾃｦz suﾋ刃 ﾃｦz ﾋ・ﾉ痴ﾉ冀l/', ja: '縺ｧ縺阪ｋ縺縺第掠縺・(ASAP)', zh: '蟆ｽ蠢ｫ', en: 'At the earliest possible time', example: 'Please send me the file as soon as possible.' },
+									{ term: 'figure out', phonetic: '/ﾋ・ﾉｪﾉ｡jﾉ决 aﾊ閣/', ja: '逅・ｧ｣縺吶ｋ繝ｻ隗｣豎ｺ遲悶ｒ隕九▽縺代ｋ', zh: '蠑・ｸ・･・/ 諠ｳ蜃ｺ蜉樊ｳ・, en: 'To solve a problem or understand something', example: 'We can figure out the schedule together.' }
+								],
+								homework_prompt: 'Record yourself reading the 3 example sentences aloud focusing on linking consonant-to-vowel sounds, or write 3 sentences using today窶冱 phrasal expressions.'
+							},
+							{
+								id: 'ee_102',
+								title: '1.2 Overcoming L/R, V/B, and TH Pronunciation Hurdles (JP Focus)',
+								type: 'drill',
+								duration: '30 min',
+								summary: 'Targeted mouth-position training specifically designed for Japanese native speakers to distinguish /l/ vs. /r/ and voiced/unvoiced TH.',
+								shadowing_text: 'The light on the right road is really bright. I think this brother and that father are arriving on Thursday.',
+								shadowing_lang: 'en-US',
+								key_points: [
+									'For /l/, press the tip of your tongue firmly behind your upper front teeth.',
+									'For /r/, curl or bunch your tongue back without touching the roof of your mouth and round your lips slightly.',
+									'For /ﾎｸ/ and /ﾃｰ/ (TH), gently place the tip of your tongue between your teeth and blow air continuously.'
+								],
+								vocab: [
+									{ term: 'light vs. right', phonetic: '/laﾉｪt/ vs. /raﾉｪt/', ja: '蜈峨・霆ｽ縺・(L) vs. 蜿ｳ繝ｻ豁｣縺励＞ (R)', zh: '蜈・(L) vs. 蜿ｳ/豁｣遑ｮ (R)', en: 'Minimal pair contrast for tongue tip placement', example: 'Turn right at the next traffic light.' },
+									{ term: 'thoroughly', phonetic: '/ﾋ夷ｸﾊ罫ﾉ冤i/', ja: '蠕ｹ蠎慕噪縺ｫ繝ｻ蜊∝・縺ｫ', zh: '蠖ｻ蠎募慍 / 螳悟・蝨ｰ', en: 'In a detailed and complete manner', example: 'She reviewed the proposal thoroughly.' }
+								],
+								homework_prompt: 'Practice the minimal pairs (light/right, glass/grass, sink/think) 5 times each and submit a short reflection on which sound felt hardest.'
+							},
+							{
+								id: 'ee_103',
+								title: '1.3 Mastering Consonant Clusters, V/W & Final Sounds (ZH Focus)',
+								type: 'drill',
+								duration: '30 min',
+								summary: 'Targeted pronunciation training for Chinese native speakers: holding final consonants (/m/, /n/, /l/, /t/, /d/) without dropping them or adding extra vowels.',
+								shadowing_text: 'Five very warm winds blew past the old gold world. Make sure to hold the final sound clearly.',
+								shadowing_lang: 'en-US',
+								key_points: [
+									'Avoid adding an extra "uh" sound after final consonants like "good", "work", or "keep".',
+									'For /v/, gently touch your lower lip to your upper teeth and vibrate; for /w/, round your lips into a tight circle.',
+									'Distinguish short tense/lax vowel pairs such as /iﾋ・ (sheep) vs. /ﾉｪ/ (ship).'
+								],
+								vocab: [
+									{ term: 'world vs. word', phonetic: '/wﾉ慷甚ld/ vs. /wﾉ慷甚d/', ja: '荳也阜 vs. 險闡・, zh: '荳也阜 (/ld/蟆ｾ髻ｳ) vs. 蜊戊ｯ・(/d/蟆ｾ髻ｳ)', en: 'Contrast presence of dark L before final D', example: 'This word is famous around the world.' },
+									{ term: 'valuable', phonetic: '/ﾋ・ﾃｦljuﾉ冀l/', ja: '萓｡蛟､縺ｮ縺ゅｋ繝ｻ雋ｴ驥阪↑', zh: '螳晁ｴｵ逧・/ 譛我ｻｷ蛟ｼ逧・(豕ｨ諢城ｦ夜浹 /v/)', en: 'Worth a great deal of importance', example: 'Thank you for your valuable feedback.' }
+								],
+								homework_prompt: 'Write or record 3 sentences using words ending in -ld, -nd, and -st, paying special attention to clean final consonants.'
+							},
+							{
+								id: 'ee_104',
+								title: '1.4 Small Talk, Warm Introductions & Keeping a Conversation Going',
+								type: 'quiz',
+								duration: '20 min',
+								summary: 'Learn the "Answer + Add a Detail + Ask Back" formula so English conversations never feel awkward or one-sided.',
+								shadowing_text: 'It has been a busy week, hasn窶冲 it? I actually just got back from Osaka. Have you ever visited there?',
+								shadowing_lang: 'en-US',
+								key_points: [
+									'Never stop at just "Yes" or "Fine, thank you"窶蚤lways add one extra piece of context.',
+									'Use follow-up bridges like "How about you?" or "What brought you into that field?"'
+								],
+								vocab: [
+									{ term: 'How has your week been going?', phonetic: '/haﾊ・hﾃｦz jﾊ緩决 wiﾋ震 bﾉｪn ﾋ伊｡oﾊ緩ｪﾅ・', ja: '莉企ｱ縺ｯ縺ｩ繧薙↑隱ｿ蟄舌〒縺吶°・・, zh: '菴霑吝捉霑・ｾ玲惹ｹ域ｷ・・, en: 'Natural, friendly opener with colleagues or friends', example: 'Hey Sarah! How has your week been going so far?' }
+								],
+								homework_prompt: 'Write a 4-line self-introduction and small-talk dialogue using the "Answer + Detail + Ask Back" technique.'
+							}
+						]
+					},
+					{
+						id: 'ee_mod_2',
+						title: 'Module 2: Thinking in English 窶・Core Grammar & Sentence Architecture',
+						items: [
+							{
+								id: 'ee_201',
+								title: '2.1 Thinking in English SVO Order (Stop Translating in Your Head)',
+								type: 'lesson',
+								duration: '35 min',
+								summary: 'Train your brain to put the Core Actor + Action (Who + Did What + To Whom) first, then attach Place and Time at the end.',
+								shadowing_text: 'I met a client from Singapore at our Tokyo office yesterday morning to discuss the new project.',
+								shadowing_lang: 'en-US',
+								key_points: [
+									'English puts the conclusion/main action upfront: [Subject] + [Verb] + [Object].',
+									'Modifiers flow from specific to general at the end: [Manner] -> [Place] -> [Time].'
+								],
+								vocab: [
+									{ term: 'discuss (no "about")', phonetic: '/dﾉｪﾋ・kﾊ茎/', ja: '縲懊↓縺､縺・※隧ｱ縺怜粋縺・ｼ遺ｻabout縺ｯ荳崎ｦ・ｼ・, zh: '隶ｨ隶ｺ譟蝉ｺ具ｼ育峩謗･蜉螳ｾ隸ｭ・御ｸ榊刈 about・・, en: 'Transitive verb meaning to talk about something', example: 'We discussed the budget during the meeting.' }
+								],
+								homework_prompt: 'Describe what you did yesterday in 3 sentences using strict [Who + Action + Object + Place + Time] word order.'
+							},
+							{
+								id: 'ee_202',
+								title: '2.2 Articles (A / An / The / Zero Article) & Countable Nouns Made Intuitive',
+								type: 'lesson',
+								duration: '30 min',
+								summary: 'A visual 2-question decision rule for choosing "a/an", "the", or no article.',
+								shadowing_text: 'Could you pass me the report on the desk? I need to send an update to a new client.',
+								shadowing_lang: 'en-US',
+								key_points: [
+									'Use "the" when BOTH speaker and listener know specifically which one you mean.',
+									'Use "a/an" when introducing a single countable item for the first time.'
+								],
+								vocab: [
+									{ term: 'a piece of advice', phonetic: '/ﾉ・piﾋ尽 ﾉ况 ﾉ囘ﾋ・aﾉｪs/', ja: '縺ｲ縺ｨ縺､縺ｮ繧｢繝峨ヰ繧､繧ｹ・・dvice縺ｯ荳榊庄邂怜錐隧橸ｼ・, zh: '荳譚｡蟒ｺ隶ｮ・・dvice荳ｺ荳榊庄謨ｰ蜷崎ｯ搾ｼ・, en: 'Counting expression for uncountable "advice"', example: 'My mentor gave me a great piece of advice.' }
+								],
+								homework_prompt: 'Write 4 sentences contrasting "a/an" (first mention) and "the" (shared specific reference).'
+							},
+							{
+								id: 'ee_203',
+								title: '2.3 Mastering Past, Present Perfect ("Have Done") & Future Plans',
+								type: 'lesson',
+								duration: '40 min',
+								summary: 'Understand the exact difference between Simple Past (finished time) and Present Perfect (connected to now).',
+								shadowing_text: 'I have worked on this team since April, and I am going to present our results next Monday.',
+								shadowing_lang: 'en-US',
+								key_points: [
+									'Simple Past is for completed actions attached to a finished time (yesterday, last week).',
+									'Present Perfect (have/has + past participle) bridges the past to right now.'
+								],
+								vocab: [
+									{ term: 'so far / up to now', phonetic: '/soﾊ・fﾉ騨甚/', ja: '縺薙ｌ縺ｾ縺ｧ縺ｮ縺ｨ縺薙ｍ・育樟蝨ｨ螳御ｺ・→逶ｸ諤ｧ謚懃ｾ､・・, zh: '蛻ｰ逶ｮ蜑堺ｸｺ豁｢・亥ｸｸ荳守鴫蝨ｨ螳梧・譌ｶ霑樒畑・・, en: 'Until the present moment', example: 'We have completed three modules so far.' }
+								],
+								homework_prompt: 'Write 2 sentences about your life using Present Perfect ("I have...") and 2 sentences about your plans for next week.'
+							},
+							{
+								id: 'ee_204',
+								title: '2.4 Module 2 Speaking & Sentence-Building Milestone Check',
+								type: 'assignment',
+								duration: '25 min',
+								summary: 'Combine your SVO sentence building, articles, and tenses in a short story about a memorable trip or project.',
+								shadowing_text: 'Last summer, I traveled to Kyoto with my family. It was an unforgettable experience.',
+								shadowing_lang: 'en-US',
+								key_points: [
+									'Combine clear time markers with accurate tense transitions.'
+								],
+								vocab: [],
+								homework_prompt: 'Write a 5窶・ sentence paragraph about a recent trip, hobby, or work achievement for personalized teacher correction.'
+							}
+						]
+					},
+					{
+						id: 'ee_mod_3',
+						title: 'Module 3: Professional, Social & Travel Fluency',
+						items: [
+							{
+								id: 'ee_301',
+								title: '3.1 Polite Requests, Business Emails & Diplomatic Softeners',
+								type: 'lesson',
+								duration: '35 min',
+								summary: 'Upgrade direct translations ("Please send me...") into natural, warm, professional English ("I was wondering if you could...").',
+								shadowing_text: 'I was wondering if we could reschedule our call to Thursday afternoon. Please let me know if that works for you.',
+								shadowing_lang: 'en-US',
+								key_points: [
+									'Past-tense modals (Could you / Would it be possible) sound much more polite than direct commands.'
+								],
+								vocab: [
+									{ term: 'if that works for you', phonetic: '/ﾉｪf ﾃｰﾃｦt wﾉ慷甚ks fﾉ藩甚 juﾋ・', ja: '繧ゅ＠縺秘・蜷医′繧医ｍ縺励￠繧後・', zh: '螯よ棡謔ｨ驍｣霎ｹ譁ｹ萓ｿ逧・ｯ・, en: 'Polite check to confirm convenience', example: 'Let窶冱 meet at 3 PM, if that works for you.' }
+								],
+								homework_prompt: 'Rewrite a direct request ("Send me the invoice today. Change the meeting to Friday.") into a polite 3-sentence professional email.'
+							},
+							{
+								id: 'ee_302',
+								title: '3.2 Expressing Opinions, Agreeing & Disagreeing Respectfully',
+								type: 'lesson',
+								duration: '30 min',
+								summary: 'Share your viewpoint clearly in meetings and soften disagreements ("I see your point, however...").',
+								shadowing_text: 'I completely see where you are coming from. At the same time, have we considered the timeline for the launch?',
+								shadowing_lang: 'en-US',
+								key_points: [
+									'Acknowledge first ("That窶冱 a great point..."), then pivot ("...on the other hand...").'
+								],
+								vocab: [
+									{ term: 'see where you窶决e coming from', phonetic: '/siﾋ・wﾉ嵋决 jﾊ緩决 ﾋ・ﾊ稽ﾉｪﾅ・frﾊ稽/', ja: '縺ゅ↑縺溘・諢丞峙繝ｻ遶句ｴ繧堤炊隗｣縺吶ｋ', zh: '逅・ｧ｣菴逧・・蜿醍せ/逵区ｳ・, en: 'To understand someone窶冱 perspective', example: 'I see where you窶决e coming from, and I agree with the goal.' }
+								],
+								homework_prompt: 'Choose a topic (e.g., remote work vs. office work) and write a 3-sentence balanced opinion.'
+							},
+							{
+								id: 'ee_303',
+								title: '3.3 Confident Travel, Dining & Troubleshooting Abroad',
+								type: 'lesson',
+								duration: '25 min',
+								summary: 'Handle hotels, dietary requests, flight delays, and social conversations abroad.',
+								shadowing_text: 'Excuse me, could we possibly get a table by the window? Also, could I have the dressing on the side?',
+								shadowing_lang: 'en-US',
+								key_points: [
+									'Use "Could we possibly..." when asking for special arrangements.'
+								],
+								vocab: [
+									{ term: 'on the side', phonetic: '/ﾉ地 ﾃｰﾉ・saﾉｪd/', ja: '蛻･豺ｻ縺医〒・医た繝ｼ繧ｹ繧・ラ繝ｬ繝・す繝ｳ繧ｰ縺ｪ縺ｩ・・, zh: '蜿ｦ螟冶｣・惠譌∬ｾｹ・磯・豎∫ｭ会ｼ・, en: 'Served in a separate dish rather than mixed in', example: 'Could I get the sauce on the side, please?' }
+								],
+								homework_prompt: 'Write a short roleplay dialogue ordering a meal with one special customization and asking for the check.'
+							}
+						]
+					}
+				]
+			},
+			japanese_shushu: {
+				id: 'japanese_shushu',
+				name: 'Learning Japanese with ShuShu',
+				tagline: 'Step-by-Step Japanese Mastery for English Speakers',
+				target_audience: 'English speakers learning Japanese',
+				modules: [
+					{
+						id: 'js_mod_1',
+						title: 'Stage 1: Kana Mastery, Pitch Accent & Survival Japanese with ShuShu',
+						items: [
+							{
+								id: 'js_101',
+								title: '1.1 Hiragana Sound System, Pure Vowels & Pitch Accent Basics',
+								type: 'lesson',
+								duration: '30 min',
+								summary: 'Master the 5 crisp Japanese vowels (a, i, u, e, o), mora timing, and how High-Low pitch accent distinguishes words like hashi (chopsticks vs. bridge).',
+								shadowing_text: '縺翫・繧医≧縺斐＊縺・∪縺吶ゅｏ縺溘＠縺ｯ譌･譛ｬ隱槭ｒ縺ｹ繧薙″繧・≧縺励※縺・∪縺吶ゅ←縺・◇繧医ｍ縺励￥縺翫・縺後＞縺励∪縺吶・,
+								shadowing_lang: 'ja-JP',
+								key_points: [
+									'Japanese is mora-timed: every character beat gets equal length.',
+									'Notice the pitch drop: 縺ｯ縺・(HA-shi = chopsticks) vs. 縺ｯ縺・(ha-SHI = bridge).'
+								],
+								vocab: [
+									{ term: '縺翫・繧医≧縺斐＊縺・∪縺・(Ohayou gozaimasu)', phonetic: '縺翫・縺ｯ繝ｻ繧医・縺・・縺斐・縺悶・縺・・縺ｾ繝ｻ縺・, en: 'Good morning (polite)', ja: '譛昴・荳∝ｯｧ縺ｪ謖ｨ諡ｶ', zh: '譌ｩ荳雁･ｽ・域噴隸ｭ・・, example: '蜈育函縲√♀縺ｯ繧医≧縺斐＊縺・∪縺呻ｼ・(Good morning, teacher!)' },
+									{ term: '繧医ｍ縺励￥縺翫・縺後＞縺励∪縺・(Yoroshiku onegaishimasu)', phonetic: '繧医・繧阪・縺励・縺上・縺翫・縺ｭ繝ｻ縺後・縺・・縺励・縺ｾ繝ｻ縺・, en: 'Nice to meet you / Please treat me well', ja: '閾ｪ蟾ｱ邏ｹ莉九ｄ縺企｡倥＞縺ｮ邨舌・縺ｮ險闡・, zh: '隸ｷ螟壼・辣ｧ', example: '縺ｯ縺倥ａ縺ｾ縺励※縲ゅｈ繧阪＠縺上♀縺ｭ縺後＞縺励∪縺吶・ }
+								],
+								homework_prompt: 'Practice reading the shadowing script aloud with even mora beats, and write your name + 3 favorite Japanese words in Hiragana.'
+							},
+							{
+								id: 'js_102',
+								title: '1.2 Katakana for Real-World Menus, Travel & Loanwords',
+								type: 'lesson',
+								duration: '25 min',
+								summary: 'Decode Katakana quickly by grouping look-alike characters (繧ｷ shi vs. 繝・tsu, 繧ｽ so vs. 繝ｳ n) and reading authentic Tokyo cafﾃｩ menus.',
+								shadowing_text: '繝帙ャ繝医さ繝ｼ繝偵・縺ｨ繝√・繧ｺ繧ｱ繝ｼ繧ｭ繧偵・縺ｨ縺､縺壹▽縺上□縺輔＞縲ゅけ繝ｬ繧ｸ繝・ヨ繧ｫ繝ｼ繝峨・縺､縺九∴縺ｾ縺吶°・・,
+								shadowing_lang: 'ja-JP',
+								key_points: [
+									'For 繧ｷ (shi) and 繝ｳ (n), strokes align more horizontally and sweep up.',
+									'For 繝・(tsu) and 繧ｽ (so), strokes align more vertically and sweep down.'
+								],
+								vocab: [
+									{ term: '繧ｳ繝ｼ繝偵・ (Kﾅ紘ﾄｫ)', phonetic: '繧ｳ繝ｻ繝ｼ繝ｻ繝偵・繝ｼ', en: 'Coffee', ja: '迴育栖', zh: '蜥門複', example: '繧｢繧､繧ｹ繧ｳ繝ｼ繝偵・繧偵￥縺縺輔＞縲・(Iced coffee, please.)' },
+									{ term: '縲懊ｒ縺上□縺輔＞ (...wo kudasai)', phonetic: '縲懊ｒ 縺上□縺輔＞', en: 'Please give me [item] (used when ordering)', ja: '豕ｨ譁・ｄ雋ｷ縺・黄縺ｮ螳夂分陦ｨ迴ｾ', zh: '隸ｷ扈呎・窶ｦ窶ｦ', example: '繝｡繝九Η繝ｼ繧偵￥縺縺輔＞縲・(The menu, please.)' }
+								],
+								homework_prompt: 'Write your full name, your home country, and 3 cafﾃｩ items you love in Katakana.'
+							},
+							{
+								id: 'js_103',
+								title: '1.3 Natural Self-Introductions (Jikoshoukai) & Sentence Endings (Desu)',
+								type: 'lesson',
+								duration: '30 min',
+								summary: 'Build your first complete Japanese sentences using "[Topic] wa [Noun] desu" and drop redundant pronouns ("watashi wa") like a native speaker.',
+								shadowing_text: '縺ｯ縺倥ａ縺ｾ縺励※縲√い繝ｬ繝・け繧ｹ縺ｧ縺吶ゅい繝｡繝ｪ繧ｫ縺九ｉ譚･縺ｾ縺励◆縲ゅ＠繧・∩縺ｯ譏逕ｻ縺ｨ譌・｡後〒縺吶ゅ←縺・◇繧医ｍ縺励￥縺翫・縺後＞縺励∪縺吶・,
+								shadowing_lang: 'ja-JP',
+								key_points: [
+									'Once it is obvious you are talking about yourself, omit "繧上◆縺励・" (watashi wa).',
+									'Add "縺・ (ka) to the end of a polite sentence to turn it into a question.'
+								],
+								vocab: [
+									{ term: '縲懊°繧画擂縺ｾ縺励◆ (...kara kimashita)', phonetic: '縲懊°繧・縺阪∪縺励◆', en: 'I came from [Country/City] / I am from...', ja: '蜃ｺ霄ｫ蝨ｰ繧剃ｼ昴∴繧玖｡ｨ迴ｾ', zh: '謌第擂閾ｪ窶ｦ窶ｦ', example: '繧ｫ繝翫ム縺九ｉ譚･縺ｾ縺励◆縲・(I am from Canada.)' },
+									{ term: '縺励ｅ縺ｿ (Shumi)', phonetic: '雜｣蜻ｳ (縺励ｅ繝ｻ縺ｿ)', en: 'Hobby / Interest', ja: '雜｣蜻ｳ', zh: '蜈ｴ雜｣辷ｱ螂ｽ', example: '縺励ｅ縺ｿ縺ｯ繧｢繝九Γ縺ｨ譁咏炊縺ｧ縺吶・(My hobbies are anime and cooking.)' }
+								],
+								homework_prompt: 'Write or record your own 4-sentence Jikoshoukai (greeting, name, where you are from, and your hobbies).'
+							},
+							{
+								id: 'js_104',
+								title: '1.4 Stage 1 Kana, Numbers & Survival Expressions Check',
+								type: 'quiz',
+								duration: '15 min',
+								summary: 'Check your mastery of Hiragana, Katakana, telling time, and asking prices (Ikura desu ka?).',
+								shadowing_text: '縺吶∩縺ｾ縺帙ｓ縲√％繧後・縺・￥繧峨〒縺吶°・・縺懊ｓ縺ｶ縺ｧ荳牙鴻莠皮卆蜀・〒縺吶・,
+								shadowing_lang: 'ja-JP',
+								key_points: [
+									'Watch out for sound changes in numbers: 300 = san-byaku, 600 = rop-pyaku, 800 = hap-pyaku.'
+								],
+								vocab: [
+									{ term: '縺薙ｌ縺ｯ縺・￥繧峨〒縺吶°・・(Kore wa ikura desu ka?)', phonetic: '縺薙ｌ縺ｯ 縺・￥繧・縺ｧ縺吶°', en: 'How much is this?', ja: '蛟､谿ｵ繧貞ｰ九・繧玖｡ｨ迴ｾ', zh: '隸ｷ髣ｮ霑吩ｸｪ螟壼ｰ鷹蝶・・, example: '縺吶∩縺ｾ縺帙ｓ縲√％縺ｮ縺九・繧薙・縺・￥繧峨〒縺吶°・・ }
+								],
+								homework_prompt: 'Write 3 shopping questions asking the price of items using 縺薙ｌ (this), 縺昴ｌ (that), and 縺ゅｌ (that over there).'
+							}
+						]
+					},
+					{
+						id: 'js_mod_2',
+						title: 'Stage 2: Core Particles, Verb Conjugations & Daily Life in Japan',
+						items: [
+							{
+								id: 'js_201',
+								title: '2.1 Mastering Particles (縺ｯ wa, 縺・ga, 繧・wo, 縺ｫ ni, 縺ｧ de) Without Confusion',
+								type: 'lesson',
+								duration: '40 min',
+								summary: 'Think of particles as GPS tags attached after each word: 縺ｯ sets the topic, 繧・marks the direct object, 縺ｫ points to destination/time, and 縺ｧ marks location of action.',
+								shadowing_text: '縺ゅ＠縺溘・譛昴∽ｸ・凾縺ｫ貂玖ｰｷ縺ｮ繧ｫ繝輔ぉ縺ｧ蜿九□縺｡縺ｨ譛昴＃縺ｯ繧薙ｒ鬟溘∋縺ｾ縺吶・,
+								shadowing_lang: 'ja-JP',
+								key_points: [
+									'縺ｫ (ni) = Specific point in time, destination, or static location.',
+									'縺ｧ (de) = Where an active event happens or the means/tool used.'
+								],
+								vocab: [
+									{ term: '繧ｫ繝輔ぉ縺ｧ (Kafe de) vs. 繧ｫ繝輔ぉ縺ｫ (Kafe ni)', phonetic: '縺ｧ (action spot) vs. 縺ｫ (destination)', en: 'At the cafﾃｩ (doing an action) vs. To the cafﾃｩ (moving toward)', ja: '蜍穂ｽ懊・蝣ｴ謇縲後〒縲阪→遘ｻ蜍輔・逹轤ｹ縲後↓縲・, zh: '蝨ｨ蜥門複鬥・vs. 蜴ｻ蜥門複鬥・, example: '繧ｫ繝輔ぉ縺ｫ陦後″縺ｾ縺吶ゅき繝輔ぉ縺ｧ譛ｬ繧定ｪｭ縺ｿ縺ｾ縺吶・ }
+								],
+								homework_prompt: 'Write 3 sentences describing your daily routine using time + 縺ｫ, place + 縺ｧ, and object + 繧・'
+							},
+							{
+								id: 'js_202',
+								title: '2.2 The 3 Japanese Verb Groups & Polite (-masu) vs. Dictionary Forms',
+								type: 'lesson',
+								duration: '35 min',
+								summary: 'Classify Godan (u-verbs), Ichidan (ru-verbs), and irregular verbs across Present, Past, and Negative.',
+								shadowing_text: '縺阪・縺・・螟懊∵律譛ｬ隱槭・譏逕ｻ繧定ｦ九∪縺励◆縲ゅ→縺ｦ繧ゅ♀繧ゅ＠繧阪°縺｣縺溘〒縺呻ｼ・,
+								shadowing_lang: 'ja-JP',
+								key_points: [
+									'-縺ｾ縺・(-masu) = Present/Future | -縺ｾ縺帙ｓ (-masen) = Negative | -縺ｾ縺励◆ (-mashita) = Past.',
+									'Use -縺ｾ縺帙ｓ縺・(-masen ka?) to warmly invite someone: 縺・▲縺励ｇ縺ｫ陦後″縺ｾ縺帙ｓ縺具ｼ・
+								],
+								vocab: [
+									{ term: '縺・▲縺励ｇ縺ｫ縲懊∪縺帙ｓ縺具ｼ・(Issho ni ...masen ka?)', phonetic: '縺・▲縺励ｇ縺ｫ 縲懊∪縺帙ｓ縺・, en: 'Why don窶冲 we [verb] together?', ja: '荳∝ｯｧ縺ｪ隱倥＞縺ｮ陦ｨ迴ｾ', zh: '隕∽ｸ崎ｦ∽ｸ襍ｷ窶ｦ窶ｦ・・, example: '騾ｱ譛ｫ縲√＞縺｣縺励ｇ縺ｫ繝ｩ繝ｼ繝｡繝ｳ繧帝｣溘∋縺ｾ縺帙ｓ縺具ｼ・ }
+								],
+								homework_prompt: 'Write 2 sentences about what you did last weekend (-mashita) and 1 sentence inviting ShuShu to do something (-masen ka).'
+							},
+							{
+								id: 'js_203',
+								title: '2.3 The Magic of Te-Form: Polite Requests (縲懊※縺上□縺輔＞) & Ongoing Actions (縲懊※縺・∪縺・',
+								type: 'lesson',
+								duration: '45 min',
+								summary: 'Unlock polite requests, linking multiple actions in sequence, asking permission (縲懊※繧ゅ＞縺・〒縺吶°), and ongoing states.',
+								shadowing_text: '縺吶∩縺ｾ縺帙ｓ縲√ｂ縺・＞縺｡縺ｩ繧・▲縺上ｊ隧ｱ縺励※縺上□縺輔＞縲ゅ％縺薙↓蜷榊燕繧呈嶌縺・※繧ゅ＞縺・〒縺吶°・・,
+								shadowing_lang: 'ja-JP',
+								key_points: [
+									'Ichidan (ru-verbs): drop 繧・and add 縺ｦ (鬟溘∋繧・-> 鬟溘∋縺ｦ).',
+									'Godan shortcut: 縺・・縺､繝ｻ繧・-> 縺｣縺ｦ | 繧繝ｻ縺ｶ繝ｻ縺ｬ -> 繧薙〒 | 縺・-> 縺・※ | 縺・-> 縺・〒 | 縺・-> 縺励※.'
+								],
+								vocab: [
+									{ term: '繧・▲縺上ｊ隧ｱ縺励※縺上□縺輔＞ (Yukkuri hanashite kudasai)', phonetic: '繧・▲縺上ｊ 縺ｯ縺ｪ縺励※ 縺上□縺輔＞', en: 'Please speak slowly', ja: '繧・▲縺上ｊ隧ｱ縺吶ｈ縺・♀鬘倥＞縺吶ｋ陦ｨ迴ｾ', zh: '隸ｷ諷｢荳轤ｹ隸ｴ', example: '縺吶∩縺ｾ縺帙ｓ縲√ｂ縺・☆縺薙＠繧・▲縺上ｊ隧ｱ縺励※縺上□縺輔＞縲・ },
+									{ term: '縲懊※繧ゅ＞縺・〒縺吶°・・(...temo ii desu ka?)', phonetic: '縲懊※繧・縺・＞縺ｧ縺吶°', en: 'May I [do action]?', ja: '險ｱ蜿ｯ繧呈ｱゅａ繧玖｡ｨ迴ｾ', zh: '謌大庄莉･窶ｦ窶ｦ蜷暦ｼ・, example: '縺薙％縺ｧ縺励ｃ縺励ｓ繧呈聴縺｣縺ｦ繧ゅ＞縺・〒縺吶°・・ }
+								],
+								homework_prompt: 'Convert 5 verbs into Te-form and write 3 sentences: one request (縲懊※縺上□縺輔＞), one permission check (縲懊※繧ゅ＞縺・〒縺吶°), and one ongoing action (縲懊※縺・∪縺・.'
+							},
+							{
+								id: 'js_204',
+								title: '2.4 Ordering in Izakayas, Counters & Navigating Train Stations',
+								type: 'assignment',
+								duration: '25 min',
+								summary: 'Master the universal counters (縺ｲ縺ｨ縺､, 縺ｵ縺溘▽, 縺ｿ縺｣縺､ / 荳莠ｺ, 莠御ｺｺ) and real dialogues for restaurants and trains.',
+								shadowing_text: '縺吶∩縺ｾ縺帙ｓ縲∽ｺ御ｺｺ縺ｧ縺吶ら函繝薙・繝ｫ繧剃ｺ後▽縺ｨ縲∵椌雎・ｒ荳縺､縺翫・縺後＞縺励∪縺吶ゅ♀莨夊ｨ医ｒ縺翫・縺後＞縺励∪縺吶・,
+								shadowing_lang: 'ja-JP',
+								key_points: [
+									'Native numbers (縺ｲ縺ｨ縺､ to 縺ｨ縺・ work for almost any general item on a menu!'
+								],
+								vocab: [
+									{ term: '縺贋ｼ夊ｨ医ｒ縺翫・縺後＞縺励∪縺・(O-kaikei wo onegaishimasu)', phonetic: '縺翫°縺・￠縺・繧・縺翫・縺後＞縺励∪縺・, en: 'Check / bill, please', ja: '繝ｬ繧ｹ繝医Λ繝ｳ縺ｧ莨夊ｨ医ｒ鬆ｼ繧陦ｨ迴ｾ', zh: '鮗ｻ辜ｦ荵ｰ蜊・扈楢ｴｦ', example: '縺吶∩縺ｾ縺帙ｓ縲√♀莨夊ｨ医ｒ縺翫・縺後＞縺励∪縺吶・ }
+								],
+								homework_prompt: 'Write a short restaurant dialogue where you enter a restaurant with a friend, state your party size, order 2 dishes, and ask for the check.'
+							}
+						]
+					},
+					{
+						id: 'js_mod_3',
+						title: 'Stage 3: Conversational Fluency, Aizuchi & Essential Everyday Kanji',
+						items: [
+							{
+								id: 'js_301',
+								title: '3.1 Top 100 Everyday Kanji Through Visual Radicals & Stories',
+								type: 'lesson',
+								duration: '35 min',
+								summary: 'Read station signs, menus, and daily messages effortlessly by breaking Kanji into meaningful radicals.',
+								shadowing_text: '譚ｱ莠ｬ鬧・・蛹怜哨縺ｧ莨壹＞縺ｾ縺励ｇ縺・ゆｻ頑律縺ｮ螟ｩ豌励・縺ｨ縺ｦ繧り憶縺・〒縺吶・縲・,
+								shadowing_lang: 'ja-JP',
+								key_points: [
+									'Kun-yomi appears when a Kanji stands alone or has trailing Hiragana; On-yomi appears in multi-Kanji compounds.'
+								],
+								vocab: [
+									{ term: '鬧・・蛹怜哨繝ｻ蜊怜哨 (Eki / Kitaguchi / Minamiguchi)', phonetic: '縺医″ 繝ｻ 縺阪◆縺舌■ 繝ｻ 縺ｿ縺ｪ縺ｿ縺舌■', en: 'Station / North Exit / South Exit', ja: '鬧・→蜃ｺ蜿｣縺ｮ貍｢蟄・, zh: '霓ｦ遶・/ 蛹怜哨 / 蜊怜哨', example: '譁ｰ螳ｿ鬧・・蜊怜哨縺ｫ縺・∪縺吶・ }
+								],
+								homework_prompt: 'Write 3 sentences using today窶冱 directional and time Kanji (莉頑律, 譏取律, 鬧・ 譚ｱ, 隘ｿ, 蜊・ 蛹・ 鬟・ 鬟ｲ).'
+							},
+							{
+								id: 'js_302',
+								title: '3.2 Sounding Natural: Aizuchi (Active Listening) & Sentence-Ending Particles (縺ｭ, 繧・',
+								type: 'lesson',
+								duration: '30 min',
+								summary: 'Learn warm active-listening cues (縺昴≧縺ｧ縺吶・, 縺ｪ繧九⊇縺ｩ, 縺ｸ縺茨ｼ・ and emotional nuance particles.',
+								shadowing_text: '縺ｸ縺医√◎縺・↑繧薙〒縺吶°・√↑繧九⊇縺ｩ縲√◎繧後・縺ｨ縺ｦ繧ゅ∋繧薙ｊ縺ｧ縺吶・縲ゅｏ縺溘＠繧ゆｽｿ縺｣縺ｦ縺ｿ縺溘＞縺ｧ縺吶・,
+								shadowing_lang: 'ja-JP',
+								key_points: [
+									'縺ｭ (ne) seeks shared agreement ("isn窶冲 it?"); 繧・(yo) shares new information.'
+								],
+								vocab: [
+									{ term: '縺ｪ繧九⊇縺ｩ縲√◎縺・〒縺吶・ (Naruhodo, sou desu ne)', phonetic: '縺ｪ繧九⊇縺ｩ縲√◎縺・〒縺吶・', en: 'I see, that makes sense / Indeed!', ja: '逶ｸ謇九・隧ｱ縺ｫ蜈ｱ諢溘・邏榊ｾ励☆繧狗嶌讒・, zh: '蜴滓擂螯よｭ､・檎｡ｮ螳樊弍霑呎ｷ蜻｢', example: '縺ｪ繧九⊇縺ｩ・√◎縺・＞縺・э蜻ｳ縺ｪ繧薙〒縺吶・縲・ }
+								],
+								homework_prompt: 'Write a 4-line conversation with a Japanese friend where you use at least two aizuchi expressions and both 縺ｭ and 繧・'
+							},
+							{
+								id: 'js_303',
+								title: '3.3 Expressing Desires (縲懊◆縺・, Thoughts (縲懊→諤昴＞縺ｾ縺・ & Polite Keigo Foundations',
+								type: 'lesson',
+								duration: '35 min',
+								summary: 'Share your dreams, opinions, and future goals while understanding polite customer/workplace Keigo.',
+								shadowing_text: '譚･蟷ｴ縺ｮ譏･縲∵律譛ｬ縺ｸ陦後▲縺ｦ譯懊ｒ隕九◆縺・→諤昴▲縺ｦ縺・∪縺吶ゅ％繧後°繧峨ｂ讌ｽ縺励￥譌･譛ｬ隱槭ｒ邯壹￠縺ｦ縺・″縺ｾ縺励ｇ縺・ｼ・,
+								shadowing_lang: 'ja-JP',
+								key_points: [
+									'Take the -masu stem and add -縺溘＞縺ｧ縺・(-tai desu) to express "I want to [verb]".'
+								],
+								vocab: [
+									{ term: '縲懊◆縺・→諤昴▲縺ｦ縺・∪縺・(...tai to omotte imasu)', phonetic: '縲懊◆縺・縺ｨ 縺翫ｂ縺｣縺ｦ 縺・∪縺・, en: 'I have been wanting/planning to...', ja: '邯咏ｶ夂噪縺ｪ蟶梧悍繧・ｨ育判繧定｡ｨ縺呵｡ｨ迴ｾ', zh: '謌台ｸ逶ｴ諠ｳ隕・謇鍋ｮ冷ｦ窶ｦ', example: '譌･譛ｬ縺ｧ蜒阪″縺溘＞縺ｨ諤昴▲縺ｦ縺・∪縺吶・ }
+								],
+								homework_prompt: 'Write 3 sentences sharing what you want to do or visit in Japan (縲懊◆縺・〒縺・ and what you think about learning Japanese so far (縲懊→諤昴＞縺ｾ縺・.'
+							}
+						]
+					}
+				]
+			}
+		};
+
+		const UI_STRINGS = {
+			en: {
+				welcome_back: 'Welcome back, {name}!',
+				your_program: 'Your Assigned Program',
+				start_date: 'Started',
+				pace_label: 'Learning Pace',
+				progress_title: 'Your Personalized Progress',
+				completed_of: '{done} of {total} active lessons completed',
+				core_curriculum: 'My Core Curriculum',
+				core_subtitle: 'Tailored to your pace 窶・lessons not needed for your goals have been streamlined.',
+				custom_additions: 'Personal Focus & Bonus Materials',
+				custom_subtitle: 'Hand-picked lessons and practice exercises added specifically for you.',
+				teacher_notes: 'Instructor Feedback & Study Plan',
+				continue_lesson: 'Continue Lesson',
+				start_lesson: 'Start',
+				review_lesson: 'Review',
+				badge_current: 'Up Next',
+				badge_custom: 'Added for You',
+				no_custom_items: 'No extra supplemental tasks right now 窶・focus on your current core module!',
+				back_to_portal: '竊・Back to My Curriculum Dashboard',
+				lesson_overview: 'Lesson Goal & Key Points',
+				shadowing_studio: 'Audio Pronunciation & Shadowing Studio',
+				listen_natural: '笆ｶ Listen (1.0x Natural Speed)',
+				listen_slow: '世 Listen (0.75x Slow Study Speed)',
+				stop_audio: '竢ｹ Stop',
+				vocab_section: 'Key Expressions & Vocabulary Breakdown',
+				homework_section: 'Homework & Practice Submission',
+				homework_placeholder: 'Write your practice sentences, answers, or paste a voice recording link here for your teacher...',
+				submit_homework_btn: 'Save & Submit Homework',
+				homework_saved_msg: '笨・Homework submitted! Your instructor will review it.',
+				mark_complete_next: '笨・Mark Lesson Complete & Continue 竊・,
+				already_completed_btn: '笨・Completed 窶・Go to Next Lesson 竊・,
+				landing_badge: 'Personalized Online Language Academy',
+				landing_hero_title: 'A Language Curriculum Built Around How You Learn.',
+				landing_hero_sub: 'Log in to access your customized self-paced syllabus, pronunciation drills, and 1-on-1 instructor feedback.',
+				login_box_title: 'Student Portal Sign In',
+				login_box_sub: 'Choose a student profile below to test logging in and opening their personalized program:',
+				programs_heading: 'Our Two Signature Language Programs',
+				booking_card_title: '1-on-1 Live Lesson & Booking',
+				next_session_label: 'Next Scheduled 1-on-1 Session',
+				join_meeting_btn: '磁 Join 1-on-1 Video Classroom',
+				book_session_btn: '套 Book / Reschedule 1-on-1 Lesson'
+			},
+			ja: {
+				welcome_back: '縺雁ｸｰ繧翫↑縺輔＞縲＋name}縺輔ｓ・・,
+				your_program: '蜿苓ｬ帑ｸｭ縺ｮ繝励Ο繧ｰ繝ｩ繝',
+				start_date: '髢句ｧ区律',
+				pace_label: '蟄ｦ鄙偵・繝ｼ繧ｹ',
+				progress_title: '縺ゅ↑縺溘・蟄ｦ鄙帝ｲ謐礼憾豕・,
+				completed_of: '蜈ｨ{total}繝ｬ繝・せ繝ｳ荳ｭ {done}繝ｬ繝・せ繝ｳ螳御ｺ・,
+				core_curriculum: '蟆ら畑繧ｳ繧｢繝ｻ繧ｫ繝ｪ繧ｭ繝･繝ｩ繝',
+				core_subtitle: '縺ゅ↑縺溘・逶ｮ讓吶ｄ繝ｬ繝吶Ν縺ｫ蜷医ｏ縺帙※譛驕ｩ蛹悶＆繧後◆繧ｫ繝ｪ繧ｭ繝･繝ｩ繝縺ｧ縺吶・,
+				custom_additions: '縺ゅ↑縺溷ｰら畑縺ｮ迚ｹ蛻･霑ｽ蜉繝ｬ繝・せ繝ｳ繝ｻ隱ｲ鬘・,
+				custom_subtitle: '隰帛ｸｫ縺後≠縺ｪ縺溘・蠑ｱ轤ｹ陬懷ｼｷ繧・岼讓咎＃謌舌・縺溘ａ縺ｫ迚ｹ蛻･縺ｫ霑ｽ蜉縺励◆謨呎攝縺ｧ縺吶・,
+				teacher_notes: '隰帛ｸｫ縺九ｉ縺ｮ繧｢繝峨ヰ繧､繧ｹ繝ｻ蟄ｦ鄙偵・繝ｩ繝ｳ',
+				continue_lesson: '邯壹″縺九ｉ蟄ｦ鄙偵☆繧・,
+				start_lesson: '髢句ｧ九☆繧・,
+				review_lesson: '蠕ｩ鄙偵☆繧・,
+				badge_current: '迴ｾ蝨ｨ縺ｮ繝ｬ繝・せ繝ｳ',
+				badge_custom: '蛟句挨霑ｽ蜉',
+				no_custom_items: '迴ｾ蝨ｨ縲∬ｿｽ蜉縺ｮ迚ｹ蛻･隱ｲ鬘後・縺ゅｊ縺ｾ縺帙ｓ縲ゅさ繧｢繝ｻ繧ｫ繝ｪ繧ｭ繝･繝ｩ繝繧帝ｲ繧√∪縺励ｇ縺・ｼ・,
+				back_to_portal: '竊・繝槭う繝ｻ繧ｫ繝ｪ繧ｭ繝･繝ｩ繝荳隕ｧ縺ｫ謌ｻ繧・,
+				lesson_overview: '繝ｬ繝・せ繝ｳ縺ｮ蟄ｦ鄙堤岼讓吶→驥崎ｦ√・繧､繝ｳ繝・,
+				shadowing_studio: '逋ｺ髻ｳ繝ｻ繧ｷ繝｣繝峨・繧､繝ｳ繧ｰ邱ｴ鄙偵せ繧ｿ繧ｸ繧ｪ',
+				listen_natural: '笆ｶ 繝翫メ繝･繝ｩ繝ｫ騾溷ｺｦ縺ｧ閨ｴ縺・(1.0x)',
+				listen_slow: '世 繧・▲縺上ｊ騾溷ｺｦ縺ｧ閨ｴ縺・(0.75x)',
+				stop_audio: '竢ｹ 蛛懈ｭ｢',
+				vocab_section: '驥崎ｦ√ヵ繝ｬ繝ｼ繧ｺ繝ｻ隱槫ｽ吶Μ繧ｹ繝・,
+				homework_section: '隱ｲ鬘後・螳ｿ鬘後・謠仙・繝懊ャ繧ｯ繧ｹ',
+				homework_placeholder: '縺薙％縺ｫ闍ｱ菴懈枚繧・ｷｴ鄙偵・蝗樒ｭ斐√∪縺溘・髻ｳ螢ｰ骭ｲ髻ｳ縺ｮ繝ｪ繝ｳ繧ｯ繧貞・蜉帙＠縺ｦ隰帛ｸｫ縺ｫ謠仙・縺励※縺上□縺輔＞...',
+				submit_homework_btn: '隱ｲ鬘後ｒ菫晏ｭ倥・謠仙・縺吶ｋ',
+				homework_saved_msg: '笨・隱ｲ鬘後ｒ謠仙・縺励∪縺励◆・∬ｬ帛ｸｫ縺檎｢ｺ隱阪＠縺ｦ繝輔ぅ繝ｼ繝峨ヰ繝・け縺励∪縺吶・,
+				mark_complete_next: '笨・縺薙・繝ｬ繝・せ繝ｳ繧貞ｮ御ｺ・＠縺ｦ谺｡縺ｸ騾ｲ繧 竊・,
+				already_completed_btn: '笨・螳御ｺ・ｸ医∩ 窶・谺｡縺ｮ繝ｬ繝・せ繝ｳ縺ｸ騾ｲ繧 竊・,
+				landing_badge: '螳悟・蛟句挨譛驕ｩ蛹悶・繧ｪ繝ｳ繝ｩ繧､繝ｳ隱槫ｭｦ繧｢繧ｫ繝・Α繝ｼ',
+				landing_hero_title: '荳莠ｺ縺ｲ縺ｨ繧翫・逶ｮ讓吶→繝壹・繧ｹ縺ｫ蟇・ｊ豺ｻ縺・√≠縺ｪ縺溘□縺代・隱槫ｭｦ繧ｫ繝ｪ繧ｭ繝･繝ｩ繝縲・,
+				landing_hero_sub: '繝ｭ繧ｰ繧､繝ｳ縺励※縲√≠縺ｪ縺溷ｰら畑縺ｫ繧ｫ繧ｹ繧ｿ繝槭う繧ｺ縺輔ｌ縺溘Ξ繝・せ繝ｳ繝ｻ逋ｺ髻ｳ繝峨Μ繝ｫ繝ｻ隰帛ｸｫ縺九ｉ縺ｮ繝輔ぅ繝ｼ繝峨ヰ繝・け縺ｫ繧｢繧ｯ繧ｻ繧ｹ縺励∪縺励ｇ縺・・,
+				login_box_title: '蜿苓ｬ帷函繝昴・繧ｿ繝ｫ 繝ｭ繧ｰ繧､繝ｳ',
+				login_box_sub: '荳九・繧ｵ繝ｳ繝励Ν蜿苓ｬ帷函繧偵け繝ｪ繝・け縺吶ｋ縺ｨ縲∝推逕溷ｾ偵・蟆ら畑繝槭う繝壹・繧ｸ縺ｸ繝ｭ繧ｰ繧､繝ｳ縺励◆逕ｻ髱｢繧堤｢ｺ隱阪〒縺阪∪縺呻ｼ・,
+				programs_heading: '2縺､縺ｮ蟆る摩隱槫ｭｦ繝励Ο繧ｰ繝ｩ繝',
+				booking_card_title: '1蟇ｾ1 繧ｪ繝ｳ繝ｩ繧､繝ｳ謗域･ｭ繝ｻ莠育ｴ・,
+				next_session_label: '谺｡蝗槭・1蟇ｾ1繝ｬ繝・せ繝ｳ莠亥ｮ・,
+				join_meeting_btn: '磁 繧ｪ繝ｳ繝ｩ繧､繝ｳ謨吝ｮ､・・oom/Meet・峨↓蜈･螳､',
+				book_session_btn: '套 谺｡蝗槭・1蟇ｾ1繝ｬ繝・せ繝ｳ繧剃ｺ育ｴ・・螟画峩縺吶ｋ'
+			},
+			zh: {
+				welcome_back: '谺｢霑主屓譚･・鶏name}・・,
+				your_program: '謔ｨ逧・ｸ灘ｱ櫁ｯｾ遞玖ｮ｡蛻・,
+				start_date: '蜈･蟄ｦ譌･譛・,
+				pace_label: '蟄ｦ荵霑帛ｺｦ螳画賜',
+				progress_title: '謔ｨ逧・ｸｪ諤ｧ蛹門ｭｦ荵霑帛ｺｦ',
+				completed_of: '蟾ｲ螳梧・ {done} / {total} 闃ょｮ壼宛隸ｾ譌ｶ',
+				core_curriculum: '謌醍噪譬ｸ蠢・ｯｾ遞句､ｧ郤ｲ',
+				core_subtitle: '譬ｹ謐ｮ謔ｨ逧・ｭｦ荵闃ょ･城㍼霄ｫ螳壼宛・悟ｷｲ荳ｺ謔ｨ邊ｾ邂荳榊ｿ・ｦ∫噪蜀・ｮｹ縲・,
+				custom_additions: '荳灘ｱ槫ｼｺ蛹紋ｸ手｡･蜈・蕗譚・,
+				custom_subtitle: '閠∝ｸ域ｹ謐ｮ謔ｨ逧・ｸｪ莠ｺ髴豎ら音蛻ｫ豺ｻ蜉逧・ｼｺ蛹也ｻ・ｹ荳手ｾ・ｯｼ襍・侭縲・,
+				teacher_notes: '蟇ｼ蟶亥ｯ・ｯｭ荳主ｭｦ荵蟒ｺ隶ｮ',
+				continue_lesson: '扈ｧ扈ｭ蟄ｦ荵',
+				start_lesson: '蠑蟋句ｭｦ荵',
+				review_lesson: '螟堺ｹ',
+				badge_current: '蠖灘燕霑帛ｺｦ',
+				badge_custom: '荳灘ｱ槫刈隸ｾ',
+				no_custom_items: '逶ｮ蜑肴ｲ｡譛蛾｢晏､也噪陦･蜈・ｻｻ蜉｡・瑚ｯｷ荳捺ｳｨ莠主ｽ灘燕逧・ｸ蠢・黒蜈・ｼ・,
+				back_to_portal: '竊・霑泌屓謌醍噪隸ｾ遞句､ｧ郤ｲ荳ｻ鬘ｵ',
+				lesson_overview: '譛ｬ隸ｾ蟄ｦ荵逶ｮ譬・ｸ取ｸ蠢・ｦ∫せ',
+				shadowing_studio: '蜿鷹浹遉ｺ闌・ｸ手ｷ溯ｯｻ扈・ｹ (Shadowing)',
+				listen_natural: '笆ｶ 豁｣蟶ｸ隸ｭ騾滓眺謾ｾ (1.0x)',
+				listen_slow: '世 諷｢騾溯ｷ溯ｯｻ謦ｭ謾ｾ (0.75x)',
+				stop_audio: '竢ｹ 蛛懈ｭ｢',
+				vocab_section: '譬ｸ蠢・ｯ肴ｱ・ｸ朱ｫ倬｢題｡ｨ霎ｾ隗｣譫・,
+				homework_section: '隸ｾ蜷惹ｽ應ｸ壻ｸ守ｻ・ｹ謠蝉ｺ､',
+				homework_placeholder: '隸ｷ蝨ｨ豁､霎灘・謔ｨ逧・蜿･扈・ｹ縲∽ｽ應ｸ壼屓遲費ｼ梧・邊倩ｴｴ蠖暮浹體ｾ謗･謠蝉ｺ､扈呵∝ｸ・..',
+				submit_homework_btn: '菫晏ｭ伜ｹｶ謠蝉ｺ､菴應ｸ・,
+				homework_saved_msg: '笨・菴應ｸ壼ｷｲ謌仙粥謠蝉ｺ､・∝ｯｼ蟶亥ｰ・ｸｺ謔ｨ謇ｹ謾ｹ荳守せ隸・・,
+				mark_complete_next: '笨・譬・ｮｰ譛ｬ隸ｾ蟾ｲ螳梧・蟷ｶ霑帛・荳倶ｸ隸ｾ 竊・,
+				already_completed_btn: '笨・蟾ｲ螳梧・ 窶・蜑榊ｾ荳倶ｸ隸ｾ 竊・,
+				landing_badge: '驥剰ｺｫ螳壼宛逧・惠郤ｿ隸ｭ險蟄ｦ髯｢',
+				landing_hero_title: '荳灘ｱ樔ｺ取お逧・ｭｦ荵闃ょ･擾ｼ碁㍼霄ｫ螳壼宛逧・ｯｭ險霑幃亳隸ｾ遞九・,
+				landing_hero_sub: '逋ｻ蠖墓お逧・ｭｦ蜻倩ｴｦ謌ｷ・悟叉蜿ｯ蠑蜷ｯ荳ｪ諤ｧ蛹冶ｯｾ遞句､ｧ郤ｲ縲∝書髻ｳ蠑ｺ蛹也ｻ・ｹ荳主ｯｼ蟶井ｸ蟇ｹ荳蜿埼ｦ医・,
+				login_box_title: '蟄ｦ蜻倅ｸｭ蠢・匳蠖・,
+				login_box_sub: '轤ｹ蜃ｻ荳区婿莉ｻ諢丞ｭｦ蜻俶｡｣譯茨ｼ悟叉蜿ｯ讓｡諡溽匳蠖募ｹｶ霑帛・隸･蟄ｦ蜻倡噪荳灘ｱ槫ｮ壼宛荳ｻ鬘ｵ・・,
+				programs_heading: '荳､螟ｧ譬ｸ蠢・ｮ壼宛隸ｭ險隸ｾ遞・,
+				booking_card_title: '1蟇ｹ1 蝨ｨ郤ｿ遘∵蕗隸ｾ荳朱｢・ｺｦ',
+				next_session_label: '荳倶ｸ闃・1蟇ｹ1 逶ｴ謦ｭ隸ｾ譌ｶ髣ｴ',
+				join_meeting_btn: '磁 霑帛・ 1蟇ｹ1 隗・｢第蕗螳､ (Zoom/Meet)',
+				book_session_btn: '套 鬚・ｺｦ / 隹・紛 1蟇ｹ1 隸ｾ譌ｶ'
+			}
+		};
+
+		const STUDENTS = {
+			kenji: {
+				name: 'Kenji Sato (菴占陸 蛛･蜿ｸ)',
+				program_id: 'english_express',
+				ui_lang: 'ja',
+				start_date: '2026-10-15',
+				pace_label: 'Accelerated (3x/week) 窶｢ Pronunciation Focus',
+				next_session: 'Thu, Dec 4 窶｢ 19:30 JST (Zoom Room A)',
+				teacher_notes: '邏譎ｴ繧峨＠縺・・繝ｼ繧ｹ縺ｧ縺呻ｼ´esson 1.3・井ｸｭ蝗ｽ隱櫁ｩｱ閠・髄縺醍匱髻ｳ・峨・繧ｹ繧ｭ繝・・縺励※OK縺ｧ縺吶ゆｻ企ｱ縺ｯ縲・.1 闍ｱ隱槭・隱樣・阪→縲∫音蛻･縺ｫ霑ｽ蜉縺励◆縲軍縺ｨL縺ｮ繝ｪ繧ｹ繝九Φ繧ｰ蠑ｷ蛹悶ラ繝ｪ繝ｫ縲阪ｒ驥咲せ逧・↓騾ｲ繧√∪縺励ｇ縺・・,
+				excluded_items: ['ee_103'],
+				completed_ids: ['ee_101', 'ee_102', 'ee_104'],
+				current_item: 'ee_201',
+				active_lesson_id: 'ee_201',
+				homework_subs: {
+					'ee_101': { content: '1. Let us check it out right away!\n2. I will send the schedule as soon as possible.', submitted_at: '2026-10-18 19:20' }
+				},
+				custom_items: [
+					{ id: 'custom_0', title: 'Special Drill: R vs. L Minimal Pairs Shadowing Audio', note: '1譌･5蛻・√す繝｣繝峨・繧､繝ｳ繧ｰ邱ｴ鄙偵ｒ陦後＞縺ｾ縺励ｇ縺・・ },
+					{ id: 'custom_1', title: 'IT & Engineering Vocabulary Flashcards (Custom Deck)', note: '縺贋ｻ穂ｺ九〒菴ｿ縺・恭隱櫁｡ｨ迴ｾ繝ｪ繧ｹ繝医〒縺吶・ }
+				]
+			},
+			meilin: {
+				name: 'Mei Lin (譫・鄒守軸)',
+				program_id: 'english_express',
+				ui_lang: 'zh',
+				start_date: '2026-11-01',
+				pace_label: 'Business Intensive 窶｢ Flexible Schedule',
+				next_session: 'Fri, Dec 5 窶｢ 20:00 CST (Zoom Room B)',
+				teacher_notes: '鄒守軸菴螂ｽ・∵・蟾ｲ扈丈ｸｺ菴蜈榊悉莠・宙蟇ｹ譌･隸ｭ豈崎ｯｭ閠・噪 1.2 隸ｾ譌ｶ・悟ｹｶ荳ｺ菴鬚晏､匁ｷｻ蜉莠・膚蜉｡驍ｮ莉ｶ蜀吩ｽ懈ｨ｡譚ｿ荳主・隸榊ｼｺ蛹也ｻ・ｹ縲ら岼蜑崎ｯｷ扈ｧ扈ｭ 1.3 隸ｾ譌ｶ逧・ｭｦ荵・・,
+				excluded_items: ['ee_102'],
+				completed_ids: ['ee_101'],
+				current_item: 'ee_103',
+				active_lesson_id: 'ee_103',
+				homework_subs: {},
+				custom_items: [
+					{ id: 'custom_0', title: 'Bonus Module: Cross-Border Business Email Templates', note: '扈灘粋荳句捉逧・蟇ｹ1蜿｣隸ｭ隸ｾ荳襍ｷ扈・ｹ縲・ }
+				]
+			},
+			alex: {
+				name: 'Alex Carter',
+				program_id: 'japanese_shushu',
+				ui_lang: 'en',
+				start_date: '2026-09-20',
+				pace_label: 'Gentle Pace (Special Needs / Visual Learner)',
+				next_session: 'Sat, Dec 6 窶｢ 10:00 AM EST (ShuShu Live Room)',
+				teacher_notes: 'Great job on your particles this week, Alex! Since you already mastered Hiragana and Katakana before joining, I removed Stages 1.1 and 1.2 to keep your dashboard clutter-free, and added ShuShu窶冱 Visual Particle Cheat Sheet for your review.',
+				excluded_items: ['js_101', 'js_102'],
+				completed_ids: ['js_103', 'js_104', 'js_201', 'js_202'],
+				current_item: 'js_203',
+				active_lesson_id: 'js_203',
+				homework_subs: {
+					'js_201': { content: '荳・凾縺ｫ縺・■縺ｧ譛昴＃縺ｯ繧薙ｒ鬟溘∋縺ｾ縺吶ょ・譎ゅ↓髮ｻ霆翫〒莨夂､ｾ縺ｫ陦後″縺ｾ縺吶・, submitted_at: '2026-11-28 16:40' }
+				},
+				custom_items: [
+					{ id: 'custom_0', title: 'ShuShu Visual Color-Coded Particle Guide (PDF + Audio)', note: 'Use this visual chart alongside Stage 2.3 Te-Form practice.' },
+					{ id: 'custom_1', title: 'Slow-Speed Everyday Japanese Listening Practice #4', note: 'Listen at 0.75x speed first, then 1.0x.' }
+				]
+			}
+		};
+
+		let activeStudentKey = 'kenji';
+		let currentView = 'portal'; // 'landing' | 'portal' | 'lesson'
+		let hwSavedBanner = false;
+
+		function speakText(text, lang, rate) {
+			if (!('speechSynthesis' in window)) {
+				alert('Speech synthesis is not supported in this browser.');
+				return;
+			}
+			window.speechSynthesis.cancel();
+			const utter = new SpeechSynthesisUtterance(text);
+			utter.lang = lang || 'en-US';
+			utter.rate = rate || 1.0;
+			window.speechSynthesis.speak(utter);
+		}
+
+		function findLesson(student, lessonId) {
+			const prog = PROGRAMS[student.program_id];
+			for (const mod of prog.modules) {
+				for (const item of mod.items) {
+					if (item.id === lessonId) {
+						return { ...item, module_title: mod.title };
+					}
+				}
+			}
+			for (let idx = 0; idx < student.custom_items.length; idx++) {
+				const ci = student.custom_items[idx];
+				const cid = ci.id || ('custom_' + idx);
+				if (cid === lessonId) {
+					return {
+						id: cid,
+						title: ci.title,
+						type: 'custom',
+						duration: 'Custom Focus',
+						module_title: 'Personal Focus & Bonus Materials',
+						summary: ci.note || 'Custom lesson material added specifically for your personal learning plan.',
+						shadowing_text: ci.title,
+						shadowing_lang: student.program_id === 'japanese_shushu' ? 'ja-JP' : 'en-US',
+						key_points: ['This item was custom-assigned by your instructor for your individual learning needs.'],
+						vocab: [],
+						homework_prompt: 'Complete this personalized practice exercise and write your notes or questions for your instructor below.'
+					};
+				}
+			}
+			return prog.modules[0].items[0];
+		}
+
+		function getNextVisibleLessonId(student, currentId) {
+			const prog = PROGRAMS[student.program_id];
+			const flat = [];
+			prog.modules.forEach(m => {
+				m.items.forEach(i => {
+					if (!student.excluded_items.includes(i.id)) flat.push(i.id);
+				});
+			});
+			const idx = flat.indexOf(currentId);
+			return (idx !== -1 && idx + 1 < flat.length) ? flat[idx + 1] : '';
+		}
+
+		function switchView(viewName, lessonId) {
+			currentView = viewName;
+			hwSavedBanner = false;
+			if (lessonId) {
+				STUDENTS[activeStudentKey].active_lesson_id = lessonId;
+			}
+			document.querySelectorAll('.sim-nav-tabs .sim-tab-btn').forEach(btn => {
+				btn.classList.toggle('active', btn.getAttribute('data-view') === viewName);
+			});
+			renderAll();
+			window.scrollTo({ top: 0, behavior: 'smooth' });
+		}
+
+		function loginAsStudent(studentKey) {
+			activeStudentKey = studentKey;
+			document.getElementById('studentSelector').value = studentKey;
+			switchView('portal');
+		}
+
+		function syncTeacherPanel() {
+			const student = STUDENTS[activeStudentKey];
+			const program = PROGRAMS[student.program_id];
+
+			document.getElementById('headerUserChip').textContent = '側 ' + student.name;
+			document.getElementById('editingStudentBadge').textContent = 'Editing: ' + student.name;
+
+			document.getElementById('adminProgram').value = student.program_id;
+			document.getElementById('adminLang').value = student.ui_lang;
+			document.getElementById('adminStartDate').value = student.start_date;
+			document.getElementById('adminPace').value = student.pace_label;
+			document.getElementById('adminNotes').value = student.teacher_notes;
+
+			let checklistHtml = '';
+			program.modules.forEach(mod => {
+				checklistHtml += `<div style="margin-bottom:10px; border:1px solid #e2e8f0; border-radius:8px; overflow:hidden;">
+					<div style="background:#f1f5f9; padding:7px 10px; font-weight:700; font-size:12px;">${mod.title}</div>
+					<table class="admin-table">
+						<thead>
+							<tr>
+								<th>Lesson</th>
+								<th style="text-align:center;">Done</th>
+								<th style="text-align:center;">Current</th>
+								<th style="text-align:center;">Hide/Remove</th>
+							</tr>
+						</thead>
+						<tbody>`;
+				mod.items.forEach(item => {
+					const isExcluded = student.excluded_items.includes(item.id);
+					const isDone = student.completed_ids.includes(item.id);
+					const isCurrent = student.current_item === item.id;
+					checklistHtml += `<tr class="${isExcluded ? 'row-excluded' : ''}">
+						<td>${item.title}</td>
+						<td style="text-align:center;"><input type="checkbox" data-action="done" data-id="${item.id}" ${isDone ? 'checked' : ''} /></td>
+						<td style="text-align:center;"><input type="radio" name="current_lesson_radio" data-action="current" data-id="${item.id}" ${isCurrent ? 'checked' : ''} /></td>
+						<td style="text-align:center;"><input type="checkbox" data-action="exclude" data-id="${item.id}" ${isExcluded ? 'checked' : ''} /></td>
+					</tr>`;
+				});
+				checklistHtml += `</tbody></table></div>`;
+			});
+			document.getElementById('adminCoreChecklist').innerHTML = checklistHtml;
+
+			let customAdminHtml = '';
+			student.custom_items.forEach((ci, idx) => {
+				customAdminHtml += `<div style="display:flex; justify-content:space-between; align-items:center; background:#fff; padding:6px 10px; border-radius:6px; border:1px solid #bbf7d0; margin-top:6px; font-size:12px;">
+					<span><strong>${ci.title}</strong></span>
+					<button type="button" data-remove-custom="${idx}" style="border:none; background:#fee2e2; color:#991b1b; border-radius:4px; padding:2px 8px; cursor:pointer; font-weight:700;">Remove</button>
+				</div>`;
+			});
+			document.getElementById('adminCustomList').innerHTML = customAdminHtml;
+		}
+
+		function renderLandingView(student, ui) {
+			const progCards = Object.values(PROGRAMS).map(prog => {
+				const accent = prog.id === 'english_express' ? '#2563eb' : '#db2777';
+				const modsHtml = prog.modules.map(m => `
+					<div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px 14px; margin-bottom:10px;">
+						<div style="font-weight:700; font-size:13px; margin-bottom:6px;">${m.title}</div>
+						<ul style="margin:0; padding-left:18px; font-size:12px; color:#475569;">
+							${m.items.map(it => `<li style="margin-bottom:3px;">${it.title} <span style="color:#94a3b8;">(${it.duration})</span></li>`).join('')}
+						</ul>
+					</div>
+				`).join('');
+				return `
+					<div class="eduma-card" style="border-top:5px solid ${accent};">
+						<span class="eduma-badge" style="background:#f1f5f9; color:${accent}; margin-bottom:8px;">${prog.target_audience}</span>
+						<h3 style="margin:0 0 6px; font-size:22px;">${prog.name}</h3>
+						<p style="margin:0 0 16px; font-size:14px; color:var(--portal-muted);">${prog.tagline}</p>
+						${modsHtml}
+					</div>
+				`;
+			}).join('');
+
+			return `
+				<div class="eduma-portal-wrap">
+					<div class="container">
+						<div style="display:flex; justify-content:flex-end; margin-bottom:16px;">
+							<div class="eduma-lang-switcher" style="background:#0f172a;">
+								<button type="button" data-set-lang="en" class="${student.ui_lang === 'en' ? 'active' : ''}">EN</button>
+								<button type="button" data-set-lang="ja" class="${student.ui_lang === 'ja' ? 'active' : ''}">譌･譛ｬ隱・/button>
+								<button type="button" data-set-lang="zh" class="${student.ui_lang === 'zh' ? 'active' : ''}">荳ｭ譁・/button>
+							</div>
+						</div>
+
+						<div class="eduma-landing-hero">
+							<div>
+								<div class="eduma-portal-hero__badge">倹 ${ui.landing_badge}</div>
+								<h1 class="eduma-landing-hero__title">${ui.landing_hero_title}</h1>
+								<p class="eduma-landing-hero__sub">${ui.landing_hero_sub}</p>
+								<div class="eduma-landing-highlights">
+									<div class="eduma-highlight-pill">笨・100% Self-Paced & Adaptive</div>
+									<div class="eduma-highlight-pill">笨・Per-Student Custom Modules</div>
+									<div class="eduma-highlight-pill">笨・EN / 譌･譛ｬ隱・/ 荳ｭ譁・Interface</div>
+								</div>
+							</div>
+
+							<div class="eduma-login-card">
+								<h2 style="margin:0 0 6px; font-size:20px;">柏 ${ui.login_box_title}</h2>
+								<p style="margin:0 0 14px; font-size:13px; color:#64748b;">${ui.login_box_sub}</p>
+								<div style="display:flex; flex-direction:column; gap:10px;">
+									<button type="button" onclick="loginAsStudent('kenji')" class="eduma-login-btn" style="background:#2563eb; color:#fff; text-align:left; display:flex; justify-content:space-between; align-items:center;">
+										<span>・・ <strong>Kenji Sato</strong> (English Express 窶｢ 譌･譛ｬ隱・</span>
+										<span>Sign In 竊・/span>
+									</button>
+									<button type="button" onclick="loginAsStudent('meilin')" class="eduma-login-btn" style="background:#1d4ed8; color:#fff; text-align:left; display:flex; justify-content:space-between; align-items:center;">
+										<span>・・ <strong>Mei Lin</strong> (English Express 窶｢ 荳ｭ譁・</span>
+										<span>Sign In 竊・/span>
+									</button>
+									<button type="button" onclick="loginAsStudent('alex')" class="eduma-login-btn" style="background:#db2777; color:#fff; text-align:left; display:flex; justify-content:space-between; align-items:center;">
+										<span>・・ <strong>Alex Carter</strong> (Japanese with ShuShu 窶｢ EN)</span>
+										<span>Sign In 竊・/span>
+									</button>
+								</div>
+							</div>
+						</div>
+
+						<h2 style="text-align:center; font-size:24px; margin:40px 0 24px;">${ui.programs_heading}</h2>
+						<div class="eduma-programs-showcase">${progCards}</div>
+					</div>
+				</div>
+			`;
+		}
+
+		function renderPortalView(student, program, ui) {
+			let totalActive = 0;
+			let totalCompleted = 0;
+			let modulesHtml = '';
+
+			program.modules.forEach(mod => {
+				const visibleItems = mod.items.filter(i => !student.excluded_items.includes(i.id));
+				if (visibleItems.length === 0) return;
+
+				let itemsHtml = '';
+				visibleItems.forEach(item => {
+					totalActive++;
+					const isDone = student.completed_ids.includes(item.id);
+					const isCurrent = student.current_item === item.id;
+					const hasHw = Boolean(student.homework_subs[item.id]);
+					if (isDone) totalCompleted++;
+
+					const statusClass = isDone ? 'completed' : (isCurrent ? 'in-progress' : 'pending');
+					const statusIcon = isDone ? '笨・ : (isCurrent ? '笆ｶ' : '窶｢');
+					const btnLabel = isDone ? ui.review_lesson : (isCurrent ? ui.continue_lesson : ui.start_lesson);
+
+					itemsHtml += `
+						<li class="eduma-lesson-item ${isCurrent ? 'is-current' : ''}">
+							<div class="eduma-lesson-item__left">
+								<span class="eduma-lesson-status ${statusClass}">${statusIcon}</span>
+								<div>
+									<div style="font-weight:600; font-size:14px;">
+										<a href="#lesson" onclick="switchView('lesson', '${item.id}'); return false;" style="color:inherit; text-decoration:none;">
+											${item.title}
+										</a>
+										${isCurrent ? `<span class="eduma-badge eduma-badge--current">${ui.badge_current}</span>` : ''}
+										${hasHw ? `<span class="eduma-badge eduma-badge--custom">笨・HW</span>` : ''}
+									</div>
+									<div style="font-size:12px; color:var(--portal-muted);">
+										${item.type.toUpperCase()} 窶｢ ${item.duration}
+									</div>
+								</div>
+							</div>
+							<button type="button" class="eduma-btn-lesson" style="border:none; cursor:pointer;" onclick="switchView('lesson', '${item.id}')">${btnLabel}</button>
+						</li>
+					`;
+				});
+
+				modulesHtml += `
+					<div class="eduma-module">
+						<div class="eduma-module__header">
+							<span>${mod.title}</span>
+							<span style="font-size:12px; color:var(--portal-muted);">${visibleItems.length} items</span>
+						</div>
+						<ul class="eduma-lesson-list">${itemsHtml}</ul>
+					</div>
+				`;
+			});
+
+			const pct = totalActive > 0 ? Math.round((totalCompleted / totalActive) * 100) : 0;
+
+			let customItemsHtml = '';
+			if (student.custom_items.length > 0) {
+				customItemsHtml = `<ul class="eduma-lesson-list" style="border:1px solid var(--portal-border); border-radius:10px; overflow:hidden;">` +
+					student.custom_items.map((ci, idx) => {
+						const cid = ci.id || ('custom_' + idx);
+						return `
+						<li class="eduma-lesson-item is-custom-added" style="flex-direction:column; align-items:flex-start;">
+							<div style="display:flex; justify-content:space-between; width:100%; align-items:center; gap:8px;">
+								<div>
+									<span class="eduma-badge eduma-badge--custom">${ui.badge_custom}</span>
+									<div style="font-weight:700; font-size:14px; margin-top:4px;">${ci.title}</div>
+								</div>
+								<button type="button" class="eduma-btn-lesson" style="border:none; cursor:pointer;" onclick="switchView('lesson', '${cid}')">${ui.start_lesson}</button>
+							</div>
+							${ci.note ? `<div style="font-size:12px; color:#065f46; margin-top:4px;">${ci.note}</div>` : ''}
+						</li>`;
+					}).join('') + `</ul>`;
+			} else {
+				customItemsHtml = `<p style="font-size:13px; color:var(--portal-muted); margin:0;">${ui.no_custom_items}</p>`;
+			}
+
+			return `
+				<div class="eduma-portal-wrap program-${student.program_id}">
+					<div class="container">
+						<div class="eduma-portal-hero">
+							<div>
+								<div class="eduma-portal-hero__badge">
+									<span>${ui.your_program}:</span>
+									<strong>${program.name}</strong>
+								</div>
+								<h1 class="eduma-portal-hero__title">
+									${ui.welcome_back.replace('{name}', student.name)}
+								</h1>
+								<div class="eduma-portal-hero__meta">
+									<span>套 ${ui.start_date}: ${student.start_date}</span>
+									<span>笞｡ ${ui.pace_label}: ${student.pace_label}</span>
+								</div>
+							</div>
+
+							<div>
+								<div class="eduma-progress-box">
+									<div class="eduma-progress-box__top">
+										<span>${ui.progress_title}</span>
+										<span>${pct}%</span>
+									</div>
+									<div class="eduma-progress-bar">
+										<div class="eduma-progress-bar__fill" style="width:${pct}%;"></div>
+									</div>
+									<div style="font-size:12px; margin-top:8px; opacity:0.9;">
+										${ui.completed_of.replace('{done}', totalCompleted).replace('{total}', totalActive)}
+									</div>
+								</div>
+
+								<div style="margin-top:12px; text-align:right;">
+									<div class="eduma-lang-switcher">
+										<button type="button" data-set-lang="en" class="${student.ui_lang === 'en' ? 'active' : ''}">EN</button>
+										<button type="button" data-set-lang="ja" class="${student.ui_lang === 'ja' ? 'active' : ''}">譌･譛ｬ隱・/button>
+										<button type="button" data-set-lang="zh" class="${student.ui_lang === 'zh' ? 'active' : ''}">荳ｭ譁・/button>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="eduma-portal-grid">
+							<div>
+								<div class="eduma-card">
+									<div class="eduma-card__header">
+										<div>
+											<h2 class="eduma-card__title">答 ${ui.core_curriculum}</h2>
+											<p style="margin:4px 0 0; font-size:13px; color:var(--portal-muted);">${ui.core_subtitle}</p>
+										</div>
+									</div>
+									${modulesHtml}
+								</div>
+							</div>
+
+							<div>
+								<div class="eduma-card" style="border-top: 4px solid var(--prog-primary, #2563eb);">
+									<div class="eduma-card__header">
+										<h3 class="eduma-card__title">套 ${ui.booking_card_title}</h3>
+									</div>
+									<div style="background:var(--prog-bg-soft, #eff6ff); border-radius:10px; padding:14px; margin-bottom:14px;">
+										<div style="font-size:12px; color:var(--portal-muted); font-weight:600;">${ui.next_session_label}</div>
+										<div style="font-size:15px; font-weight:800; color:var(--portal-text); margin-top:4px;">${student.next_session}</div>
+									</div>
+									<div style="display:flex; flex-direction:column; gap:8px;">
+										<button type="button" class="eduma-btn-lesson" style="justify-content:center; padding:10px 14px; border:none; cursor:pointer;" onclick="alert('Opening 1-on-1 Live Video Classroom for ' + STUDENTS[activeStudentKey].name + '...')">
+											${ui.join_meeting_btn}
+										</button>
+										<button type="button" class="eduma-btn-lesson" style="justify-content:center; padding:10px 14px; background:#0f172a; border:none; cursor:pointer;" onclick="const s = prompt('Enter preferred new 1-on-1 date/time slot:', STUDENTS[activeStudentKey].next_session); if(s){ STUDENTS[activeStudentKey].next_session = s; renderAll(); }">
+											${ui.book_session_btn}
+										</button>
+									</div>
+								</div>
+
+								${student.teacher_notes ? `
+									<div class="eduma-card">
+										<div class="eduma-card__header">
+											<h3 class="eduma-card__title">町 ${ui.teacher_notes}</h3>
+										</div>
+										<div class="eduma-teacher-note">${student.teacher_notes}</div>
+									</div>
+								` : ''}
+
+								<div class="eduma-card">
+									<div class="eduma-card__header">
+										<div>
+											<h3 class="eduma-card__title">笨ｨ ${ui.custom_additions}</h3>
+											<p style="margin:4px 0 0; font-size:12px; color:var(--portal-muted);">${ui.custom_subtitle}</p>
+										</div>
+									</div>
+									${customItemsHtml}
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			`;
+		}
+
+		function renderLessonView(student, program, ui) {
+			const lessonId = student.active_lesson_id || student.current_item;
+			const lesson = findLesson(student, lessonId);
+			const isCompleted = student.completed_ids.includes(lesson.id);
+			const existingHw = student.homework_subs[lesson.id] || null;
+			const safeShadowText = (lesson.shadowing_text || '').replace(/'/g, "\\'");
+			const safeShadowLang = lesson.shadowing_lang || 'en-US';
+
+			const vocabHtml = (lesson.vocab && lesson.vocab.length > 0) ? `
+				<div class="eduma-card">
+					<div class="eduma-card__header">
+						<h2 class="eduma-card__title">当 ${ui.vocab_section}</h2>
+					</div>
+					<div class="eduma-vocab-grid">
+						${lesson.vocab.map(v => {
+							const meaning = v[student.ui_lang] || v.en || '';
+							const safeTerm = v.term.replace(/\s*\(.*?\)/g, '').replace(/'/g, "\\'");
+							return `
+								<div class="eduma-vocab-item">
+									<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+										<div>
+											<div class="eduma-vocab-term">${v.term}</div>
+											<div class="eduma-vocab-phonetic">${v.phonetic || ''}</div>
+										</div>
+										<button type="button" class="eduma-audio-mini" onclick="speakText('${safeTerm}', '${safeShadowLang}', 0.95)">矧</button>
+									</div>
+									<div class="eduma-vocab-meaning">${meaning}</div>
+									${v.example ? `<div class="eduma-vocab-example">町 ${v.example}</div>` : ''}
+								</div>
+							`;
+						}).join('')}
+					</div>
+				</div>
+			` : '';
+
+			return `
+				<div class="eduma-portal-wrap program-${student.program_id}">
+					<div class="container">
+						<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:20px;">
+							<a href="#portal" onclick="switchView('portal'); return false;" class="eduma-back-link">
+								${ui.back_to_portal}
+							</a>
+							<div class="eduma-lang-switcher" style="background:#0f172a;">
+								<button type="button" data-set-lang="en" class="${student.ui_lang === 'en' ? 'active' : ''}">EN</button>
+								<button type="button" data-set-lang="ja" class="${student.ui_lang === 'ja' ? 'active' : ''}">譌･譛ｬ隱・/button>
+								<button type="button" data-set-lang="zh" class="${student.ui_lang === 'zh' ? 'active' : ''}">荳ｭ譁・/button>
+							</div>
+						</div>
+
+						<div class="eduma-portal-hero" style="padding:26px 32px;">
+							<div>
+								<div class="eduma-portal-hero__badge">
+									<span>${program.name}</span>
+									<span>窶｢</span>
+									<span>${lesson.module_title || ''}</span>
+								</div>
+								<h1 class="eduma-portal-hero__title" style="font-size:24px;">${lesson.title}</h1>
+								<div class="eduma-portal-hero__meta">
+									<span>竢ｱ ${lesson.type.toUpperCase()} 窶｢ ${lesson.duration}</span>
+								</div>
+							</div>
+							<button type="button" class="eduma-btn-complete" id="btnCompleteLesson" data-lesson-id="${lesson.id}">
+								${isCompleted ? ui.already_completed_btn : ui.mark_complete_next}
+							</button>
+						</div>
+
+						<div class="eduma-portal-grid">
+							<div>
+								<div class="eduma-card">
+									<div class="eduma-card__header">
+										<h2 class="eduma-card__title">識 ${ui.lesson_overview}</h2>
+									</div>
+									<p style="font-size:15px; line-height:1.65; margin-top:0;">${lesson.summary || ''}</p>
+									${(lesson.key_points && lesson.key_points.length) ? `
+										<ul class="eduma-keypoints-list">
+											${lesson.key_points.map(pt => `<li>${pt}</li>`).join('')}
+										</ul>
+									` : ''}
+								</div>
+
+								${lesson.shadowing_text ? `
+									<div class="eduma-card">
+										<div class="eduma-card__header">
+											<h2 class="eduma-card__title">而 ${ui.shadowing_studio}</h2>
+										</div>
+										<div class="eduma-shadowing-box">
+											<div class="eduma-shadowing-script">"${lesson.shadowing_text}"</div>
+											<div class="eduma-shadowing-controls">
+												<button type="button" class="eduma-audio-btn" onclick="speakText('${safeShadowText}', '${safeShadowLang}', 1.0)">
+													${ui.listen_natural}
+												</button>
+												<button type="button" class="eduma-audio-btn eduma-audio-btn--slow" onclick="speakText('${safeShadowText}', '${safeShadowLang}', 0.72)">
+													${ui.listen_slow}
+												</button>
+												<button type="button" class="eduma-audio-btn eduma-audio-btn--stop" onclick="if(window.speechSynthesis){window.speechSynthesis.cancel();}">
+													${ui.stop_audio}
+												</button>
+											</div>
+										</div>
+									</div>
+								` : ''}
+
+								${vocabHtml}
+							</div>
+
+							<div>
+								<div class="eduma-card">
+									<div class="eduma-card__header">
+										<h3 class="eduma-card__title">笨搾ｸ・${ui.homework_section}</h3>
+									</div>
+									<div class="eduma-teacher-note" style="margin-bottom:16px;">
+										<strong>Assignment:</strong><br>${lesson.homework_prompt || ''}
+									</div>
+									${hwSavedBanner ? `
+										<div style="background:#dcfce7; color:#166534; padding:12px 14px; border-radius:8px; font-weight:600; font-size:13px; margin-bottom:14px;">
+											${ui.homework_saved_msg}
+										</div>
+									` : ''}
+									<textarea id="hwInputBox" rows="6" class="eduma-hw-textarea" placeholder="${ui.homework_placeholder}">${existingHw ? existingHw.content : ''}</textarea>
+									<button type="button" id="btnSubmitHw" data-lesson-id="${lesson.id}" class="eduma-btn-lesson" style="width:100%; justify-content:center; padding:11px 16px; border:none; cursor:pointer; font-size:14px; margin-top:10px;">
+										${ui.submit_homework_btn}
+									</button>
+									${existingHw ? `<p style="font-size:12px; color:var(--portal-muted); margin:10px 0 0;">Last saved: ${existingHw.submitted_at}</p>` : ''}
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			`;
+		}
+
+		function renderAll() {
+			const student = STUDENTS[activeStudentKey];
+			const program = PROGRAMS[student.program_id];
+			const ui = UI_STRINGS[student.ui_lang] || UI_STRINGS.en;
+
+			syncTeacherPanel();
+
+			const mount = document.getElementById('appMount');
+			if (currentView === 'landing') {
+				mount.innerHTML = renderLandingView(student, ui);
+			} else if (currentView === 'lesson') {
+				mount.innerHTML = renderLessonView(student, program, ui);
+			} else {
+				mount.innerHTML = renderPortalView(student, program, ui);
+			}
+		}
+
+		// Top Navigation Tab Clicks
+		document.querySelectorAll('.sim-nav-tabs .sim-tab-btn').forEach(btn => {
+			btn.addEventListener('click', () => {
+				switchView(btn.getAttribute('data-view'));
+			});
+		});
+
+		document.getElementById('studentSelector').addEventListener('change', (e) => {
+			activeStudentKey = e.target.value;
+			renderAll();
+		});
+
+		document.getElementById('toggleTeacherBtn').addEventListener('click', (e) => {
+			const panel = document.getElementById('teacherPanel');
+			panel.classList.toggle('visible');
+			e.currentTarget.classList.toggle('active');
+		});
+
+		document.getElementById('adminProgram').addEventListener('change', (e) => {
+			const st = STUDENTS[activeStudentKey];
+			st.program_id = e.target.value;
+			st.active_lesson_id = PROGRAMS[st.program_id].modules[0].items[0].id;
+			st.current_item = st.active_lesson_id;
+			renderAll();
+		});
+
+		document.getElementById('adminLang').addEventListener('change', (e) => {
+			STUDENTS[activeStudentKey].ui_lang = e.target.value;
+			renderAll();
+		});
+
+		document.getElementById('adminStartDate').addEventListener('change', (e) => {
+			STUDENTS[activeStudentKey].start_date = e.target.value;
+			renderAll();
+		});
+
+		document.getElementById('adminPace').addEventListener('input', (e) => {
+			STUDENTS[activeStudentKey].pace_label = e.target.value;
+			renderAll();
+		});
+
+		document.getElementById('adminNotes').addEventListener('input', (e) => {
+			STUDENTS[activeStudentKey].teacher_notes = e.target.value;
+			renderAll();
+		});
+
+		document.getElementById('adminCoreChecklist').addEventListener('change', (e) => {
+			const id = e.target.getAttribute('data-id');
+			const action = e.target.getAttribute('data-action');
+			if (!id || !action) return;
+			const student = STUDENTS[activeStudentKey];
+
+			if (action === 'exclude') {
+				if (e.target.checked) {
+					if (!student.excluded_items.includes(id)) student.excluded_items.push(id);
+				} else {
+					student.excluded_items = student.excluded_items.filter(x => x !== id);
+				}
+			} else if (action === 'done') {
+				if (e.target.checked) {
+					if (!student.completed_ids.includes(id)) student.completed_ids.push(id);
+				} else {
+					student.completed_ids = student.completed_ids.filter(x => x !== id);
+				}
+			} else if (action === 'current') {
+				student.current_item = id;
+				student.active_lesson_id = id;
+			}
+			renderAll();
+		});
+
+		document.getElementById('addCustomBtn').addEventListener('click', () => {
+			const titleEl = document.getElementById('newCustomTitle');
+			const noteEl = document.getElementById('newCustomNote');
+			if (!titleEl.value.trim()) return;
+			STUDENTS[activeStudentKey].custom_items.push({
+				id: 'custom_' + Date.now(),
+				title: titleEl.value.trim(),
+				note: noteEl.value.trim()
+			});
+			titleEl.value = '';
+			noteEl.value = '';
+			renderAll();
+		});
+
+		document.getElementById('adminCustomList').addEventListener('click', (e) => {
+			const idx = e.target.getAttribute('data-remove-custom');
+			if (idx !== null) {
+				STUDENTS[activeStudentKey].custom_items.splice(parseInt(idx, 10), 1);
+				renderAll();
+			}
+		});
+
+		document.getElementById('appMount').addEventListener('click', (e) => {
+			const langBtn = e.target.closest('[data-set-lang]');
+			if (langBtn) {
+				STUDENTS[activeStudentKey].ui_lang = langBtn.getAttribute('data-set-lang');
+				renderAll();
+				return;
+			}
+
+			const hwBtn = e.target.closest('#btnSubmitHw');
+			if (hwBtn) {
+				const lid = hwBtn.getAttribute('data-lesson-id');
+				const box = document.getElementById('hwInputBox');
+				if (box && box.value.trim()) {
+					STUDENTS[activeStudentKey].homework_subs[lid] = {
+						content: box.value.trim(),
+						submitted_at: new Date().toISOString().slice(0, 16).replace('T', ' ')
+					};
+					hwSavedBanner = true;
+					renderAll();
+				}
+				return;
+			}
+
+			const completeBtn = e.target.closest('#btnCompleteLesson');
+			if (completeBtn) {
+				const lid = completeBtn.getAttribute('data-lesson-id');
+				const st = STUDENTS[activeStudentKey];
+				if (!st.completed_ids.includes(lid)) {
+					st.completed_ids.push(lid);
+				}
+				const nextId = getNextVisibleLessonId(st, lid);
+				if (nextId) {
+					st.current_item = nextId;
+					st.active_lesson_id = nextId;
+					hwSavedBanner = false;
+					renderAll();
+					window.scrollTo({ top: 0, behavior: 'smooth' });
+				} else {
+					switchView('portal');
+				}
+			}
+		});
+
+		renderAll();
+	</script>
+</body>
+</html>
+

@@ -1,0 +1,566 @@
+/*
+ Theme Name:   Eduma Child - Personalized Language Curriculum
+ Theme URI:    https://eduma.thimpress.com/
+ Description:  Child theme for Eduma v5.8.7 built for personalized language programs ("English Express" & "Learning Japanese with ShuShu") with per-student curriculum customization.
+ Author:       Language Academy
+ Template:     eduma
+ Version:      1.0.0
+ Text Domain:  eduma-child
+*/
+
+:root {
+	--ee-primary: #2563eb;
+	--ee-primary-dark: #1d4ed8;
+	--ee-accent: #f59e0b;
+	--ee-bg-soft: #eff6ff;
+	--shushu-primary: #db2777;
+	--shushu-primary-dark: #be185d;
+	--shushu-accent: #10b981;
+	--shushu-bg-soft: #fdf2f8;
+	--portal-surface: #ffffff;
+	--portal-bg: #f8fafc;
+	--portal-border: #e2e8f0;
+	--portal-text: #0f172a;
+	--portal-muted: #64748b;
+}
+
+/* ==========================================================================
+   Student Curriculum Portal Container & Program Themes
+   ========================================================================== */
+.eduma-portal-wrap {
+	background-color: var(--portal-bg);
+	padding: 40px 0 70px;
+	min-height: 75vh;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", "Microsoft YaHei", sans-serif;
+	color: var(--portal-text);
+}
+
+.eduma-portal-wrap.program-english_express {
+	--prog-primary: var(--ee-primary);
+	--prog-primary-dark: var(--ee-primary-dark);
+	--prog-bg-soft: var(--ee-bg-soft);
+}
+
+.eduma-portal-wrap.program-japanese_shushu {
+	--prog-primary: var(--shushu-primary);
+	--prog-primary-dark: var(--shushu-primary-dark);
+	--prog-bg-soft: var(--shushu-bg-soft);
+}
+
+/* Hero Banner */
+.eduma-portal-hero {
+	background: linear-gradient(135deg, var(--prog-primary, #2563eb), var(--prog-primary-dark, #1d4ed8));
+	color: #fff;
+	border-radius: 16px;
+	padding: 32px 36px;
+	margin-bottom: 28px;
+	box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.18);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+}
+
+.eduma-portal-hero__badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	background: rgba(255, 255, 255, 0.2);
+	padding: 6px 14px;
+	border-radius: 999px;
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0.03em;
+	margin-bottom: 12px;
+	backdrop-filter: blur(4px);
+}
+
+.eduma-portal-hero__title {
+	color: #fff !important;
+	font-size: 28px;
+	font-weight: 700;
+	margin: 0 0 8px;
+}
+
+.eduma-portal-hero__meta {
+	font-size: 14px;
+	opacity: 0.92;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 18px;
+}
+
+/* Language Switcher */
+.eduma-lang-switcher {
+	display: inline-flex;
+	background: rgba(15, 23, 42, 0.25);
+	padding: 4px;
+	border-radius: 10px;
+	gap: 4px;
+}
+
+.eduma-lang-switcher a,
+.eduma-lang-switcher button {
+	border: none;
+	background: transparent;
+	color: rgba(255, 255, 255, 0.85);
+	padding: 6px 12px;
+	border-radius: 7px;
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+	text-decoration: none;
+	transition: all 0.15s ease;
+}
+
+.eduma-lang-switcher a.active,
+.eduma-lang-switcher button.active,
+.eduma-lang-switcher a:hover,
+.eduma-lang-switcher button:hover {
+	background: #fff;
+	color: var(--portal-text);
+}
+
+/* Progress Card */
+.eduma-progress-box {
+	background: rgba(255, 255, 255, 0.14);
+	border: 1px solid rgba(255, 255, 255, 0.22);
+	border-radius: 12px;
+	padding: 18px 22px;
+	min-width: 260px;
+}
+
+.eduma-progress-box__top {
+	display: flex;
+	justify-content: space-between;
+	font-size: 14px;
+	font-weight: 600;
+	margin-bottom: 8px;
+}
+
+.eduma-progress-bar {
+	height: 10px;
+	background: rgba(255, 255, 255, 0.25);
+	border-radius: 999px;
+	overflow: hidden;
+}
+
+.eduma-progress-bar__fill {
+	height: 100%;
+	background: #fbbf24;
+	border-radius: 999px;
+	transition: width 0.35s ease;
+}
+
+/* Grid Layout */
+.eduma-portal-grid {
+	display: grid;
+	grid-template-columns: 2fr 1fr;
+	gap: 28px;
+}
+
+@media (max-width: 991px) {
+	.eduma-portal-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* Cards & Sections */
+.eduma-card {
+	background: var(--portal-surface);
+	border: 1px solid var(--portal-border);
+	border-radius: 14px;
+	padding: 24px 28px;
+	margin-bottom: 24px;
+	box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+}
+
+.eduma-card__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	border-bottom: 1px solid var(--portal-border);
+	padding-bottom: 14px;
+	margin-bottom: 18px;
+}
+
+.eduma-card__title {
+	font-size: 19px;
+	font-weight: 700;
+	margin: 0;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+/* Curriculum Module & Lesson Items */
+.eduma-module {
+	border: 1px solid var(--portal-border);
+	border-radius: 12px;
+	margin-bottom: 16px;
+	overflow: hidden;
+}
+
+.eduma-module__header {
+	background: var(--prog-bg-soft, #eff6ff);
+	padding: 14px 18px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	font-weight: 700;
+	font-size: 15px;
+}
+
+.eduma-lesson-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.eduma-lesson-item {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 13px 18px;
+	border-top: 1px solid var(--portal-border);
+	gap: 12px;
+	transition: background 0.15s ease;
+}
+
+.eduma-lesson-item:hover {
+	background: #f8fafc;
+}
+
+.eduma-lesson-item.is-current {
+	background: #fffbeb;
+	border-left: 4px solid #f59e0b;
+}
+
+.eduma-lesson-item.is-custom-added {
+	background: #f0fdf4;
+	border-left: 4px solid #10b981;
+}
+
+.eduma-lesson-item__left {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.eduma-lesson-status {
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 12px;
+	font-weight: 700;
+	flex-shrink: 0;
+}
+
+.eduma-lesson-status.completed {
+	background: #dcfce7;
+	color: #15803d;
+}
+
+.eduma-lesson-status.in-progress {
+	background: #fef3c7;
+	color: #b45309;
+}
+
+.eduma-lesson-status.pending {
+	background: #f1f5f9;
+	color: #64748b;
+}
+
+.eduma-badge {
+	display: inline-block;
+	padding: 3px 9px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 600;
+}
+
+.eduma-badge--custom {
+	background: #d1fae5;
+	color: #065f46;
+}
+
+.eduma-badge--current {
+	background: #fef3c7;
+	color: #92400e;
+}
+
+.eduma-btn-lesson {
+	display: inline-flex;
+	align-items: center;
+	padding: 6px 14px;
+	border-radius: 8px;
+	font-size: 13px;
+	font-weight: 600;
+	text-decoration: none !important;
+	background: var(--prog-primary, #2563eb);
+	color: #fff !important;
+	transition: opacity 0.15s ease;
+}
+
+.eduma-btn-lesson:hover {
+	opacity: 0.9;
+}
+
+/* Teacher Note Box */
+.eduma-teacher-note {
+	background: #fffbeb;
+	border: 1px solid #fde68a;
+	border-radius: 12px;
+	padding: 18px;
+	font-size: 14px;
+	line-height: 1.6;
+	color: #78350f;
+}
+
+/* ==========================================================================
+   Individual Lesson & Homework Workspace Styles
+   ========================================================================== */
+.eduma-back-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 14px;
+	font-weight: 700;
+	color: var(--prog-primary, #2563eb) !important;
+	text-decoration: none !important;
+	background: #fff;
+	padding: 8px 16px;
+	border-radius: 999px;
+	border: 1px solid var(--portal-border);
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+.eduma-btn-complete {
+	background: #fbbf24;
+	color: #0f172a;
+	border: none;
+	padding: 12px 20px;
+	border-radius: 10px;
+	font-size: 14px;
+	font-weight: 800;
+	cursor: pointer;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+	transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.eduma-btn-complete:hover {
+	background: #f59e0b;
+	transform: translateY(-1px);
+}
+
+.eduma-keypoints-list {
+	margin: 12px 0 0;
+	padding-left: 20px;
+}
+
+.eduma-keypoints-list li {
+	margin-bottom: 8px;
+	font-size: 14px;
+	line-height: 1.55;
+}
+
+.eduma-shadowing-box {
+	background: var(--prog-bg-soft, #eff6ff);
+	border: 1px solid var(--portal-border);
+	border-radius: 12px;
+	padding: 20px;
+}
+
+.eduma-shadowing-script {
+	font-size: 18px;
+	font-weight: 700;
+	line-height: 1.55;
+	color: #0f172a;
+	margin-bottom: 16px;
+}
+
+.eduma-shadowing-controls {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.eduma-audio-btn {
+	background: var(--prog-primary, #2563eb);
+	color: #fff;
+	border: none;
+	border-radius: 8px;
+	padding: 9px 16px;
+	font-size: 13px;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.eduma-audio-btn--slow {
+	background: #0f172a;
+}
+
+.eduma-audio-btn--stop {
+	background: #e2e8f0;
+	color: #334155;
+}
+
+.eduma-vocab-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 12px;
+}
+
+.eduma-vocab-item {
+	border: 1px solid var(--portal-border);
+	border-radius: 10px;
+	padding: 14px 16px;
+	background: #f8fafc;
+}
+
+.eduma-vocab-term {
+	font-size: 16px;
+	font-weight: 800;
+	color: var(--prog-primary-dark, #1d4ed8);
+}
+
+.eduma-vocab-phonetic {
+	font-size: 12px;
+	color: var(--portal-muted);
+	margin-top: 2px;
+}
+
+.eduma-vocab-meaning {
+	font-size: 14px;
+	font-weight: 600;
+	margin-top: 8px;
+	color: #0f172a;
+}
+
+.eduma-vocab-example {
+	font-size: 13px;
+	color: #475569;
+	margin-top: 6px;
+	font-style: italic;
+}
+
+.eduma-audio-mini {
+	background: #fff;
+	border: 1px solid var(--portal-border);
+	border-radius: 8px;
+	padding: 5px 9px;
+	cursor: pointer;
+	font-size: 14px;
+}
+
+.eduma-hw-textarea {
+	width: 100%;
+	box-sizing: border-box;
+	border: 1px solid #cbd5e1;
+	border-radius: 10px;
+	padding: 12px;
+	font-size: 14px;
+	font-family: inherit;
+	resize: vertical;
+}
+
+/* ==========================================================================
+   Public Welcome & Student Login Landing Page Styles
+   ========================================================================== */
+.eduma-landing-hero {
+	background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #831843 100%);
+	color: #fff;
+	border-radius: 20px;
+	padding: 42px;
+	display: grid;
+	grid-template-columns: 1.35fr 1fr;
+	gap: 36px;
+	align-items: center;
+	box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.35);
+}
+
+@media (max-width: 900px) {
+	.eduma-landing-hero {
+		grid-template-columns: 1fr;
+		padding: 28px 22px;
+	}
+}
+
+.eduma-landing-hero__title {
+	color: #fff !important;
+	font-size: 34px;
+	line-height: 1.2;
+	font-weight: 800;
+	margin: 0 0 14px;
+}
+
+.eduma-landing-hero__sub {
+	font-size: 16px;
+	line-height: 1.6;
+	opacity: 0.92;
+	margin: 0 0 22px;
+}
+
+.eduma-landing-highlights {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.eduma-highlight-pill {
+	background: rgba(255, 255, 255, 0.14);
+	border: 1px solid rgba(255, 255, 255, 0.24);
+	padding: 7px 14px;
+	border-radius: 999px;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.eduma-login-card {
+	background: #ffffff;
+	color: #0f172a;
+	border-radius: 16px;
+	padding: 28px;
+	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+}
+
+.eduma-login-card input[type="text"],
+.eduma-login-card input[type="password"] {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 10px 12px;
+	border: 1px solid #cbd5e1;
+	border-radius: 8px;
+	margin-top: 4px;
+	margin-bottom: 12px;
+	font-size: 14px;
+}
+
+.eduma-login-card input[type="submit"],
+.eduma-login-card .eduma-login-btn {
+	width: 100%;
+	background: #ffb606;
+	color: #0f172a;
+	border: none;
+	padding: 12px 18px;
+	border-radius: 9px;
+	font-size: 14px;
+	font-weight: 800;
+	cursor: pointer;
+}
+
+.eduma-programs-showcase {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 28px;
+}
+
+@media (max-width: 900px) {
+	.eduma-programs-showcase {
+		grid-template-columns: 1fr;
+	}
+}
