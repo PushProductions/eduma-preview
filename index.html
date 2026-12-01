@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 	<meta charset="UTF-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-	<title>Eduma Personalized Language Curriculum 窶・Full Interactive Preview</title>
+	<title>Eduma Personalized Language Curriculum — Full Interactive Preview</title>
 	<link rel="stylesheet" href="./style.css" />
 	<style>
 		body {
@@ -179,18 +179,18 @@
 	<div class="sim-bar">
 		<div class="container sim-bar__inner">
 			<div class="sim-nav-tabs">
-				<button type="button" class="sim-tab-btn" data-view="landing" id="tabLanding">1. 匠 Welcome & Login Page</button>
-				<button type="button" class="sim-tab-btn active" data-view="portal" id="tabPortal">2. 答 Student Curriculum Portal</button>
-				<button type="button" class="sim-tab-btn" data-view="lesson" id="tabLesson">3. 而 Lesson & Homework View</button>
+				<button type="button" class="sim-tab-btn" data-view="landing" id="tabLanding">1. 🏠 Welcome & Login Page</button>
+				<button type="button" class="sim-tab-btn active" data-view="portal" id="tabPortal">2. 📚 Student Curriculum Portal</button>
+				<button type="button" class="sim-tab-btn" data-view="lesson" id="tabLesson">3. 🎧 Lesson & Homework View</button>
 			</div>
 			<div class="sim-controls">
 				<select id="studentSelector" class="sim-select" aria-label="Select Student Profile">
-					<option value="kenji">側 Kenji Sato 窶・English Express (譌･譛ｬ隱・UI)</option>
-					<option value="meilin">側 Mei Lin 窶・English Express (荳ｭ譁・UI)</option>
-					<option value="alex">側 Alex Carter 窶・Learning Japanese with ShuShu (EN UI)</option>
+					<option value="kenji">👤 Kenji Sato — English Express (日本語 UI)</option>
+					<option value="meilin">👤 Mei Lin — English Express (中文 UI)</option>
+					<option value="alex">👤 Alex Carter — Learning Japanese with ShuShu (EN UI)</option>
 				</select>
 				<button type="button" id="toggleTeacherBtn" class="sim-tab-btn">
-					笞呻ｸ・Teacher Customizer
+					⚙️ Teacher Customizer
 				</button>
 			</div>
 		</div>
@@ -204,7 +204,7 @@
 				<div>Eduma Language Academy</div>
 			</div>
 			<div class="eduma-user-chip" id="headerUserChip">
-				側 Kenji Sato
+				👤 Kenji Sato
 			</div>
 		</div>
 	</header>
@@ -214,7 +214,7 @@
 		<section id="teacherPanel" class="teacher-panel">
 			<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:12px; margin-bottom:18px; gap:8px;">
 				<div>
-					<h2 style="margin:0; font-size:18px;">ｧ鯛昨沛ｫ Teacher Curriculum Customizer (WordPress Admin Preview)</h2>
+					<h2 style="margin:0; font-size:18px;">🧑‍🏫 Teacher Curriculum Customizer (WordPress Admin Preview)</h2>
 					<p style="margin:3px 0 0; font-size:12px; color:#64748b;">
 						Hide/exempt core lessons, mark items completed, or attach custom bonus modules for this student.
 					</p>
@@ -236,8 +236,8 @@
 					<div class="field-group">
 						<label>Student Portal Interface Language</label>
 						<select id="adminLang" class="field-input">
-							<option value="ja">譌･譛ｬ隱・(Japanese)</option>
-							<option value="zh">荳ｭ譁・(Chinese)</option>
+							<option value="ja">日本語 (Japanese)</option>
+							<option value="zh">中文 (Chinese)</option>
 							<option value="en">English</option>
 						</select>
 					</div>
@@ -257,7 +257,7 @@
 					</div>
 
 					<div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; padding:12px; margin-top:12px;">
-						<h4 style="margin:0 0 8px; font-size:13px; color:#065f46;">筐・Add Custom Element for This Student</h4>
+						<h4 style="margin:0 0 8px; font-size:13px; color:#065f46;">➕ Add Custom Element for This Student</h4>
 						<div class="field-group" style="margin-bottom:6px;">
 							<input type="text" id="newCustomTitle" class="field-input" placeholder="e.g., Special R/L Pronunciation Audio Drill" />
 						</div>
@@ -306,15 +306,15 @@
 								shadowing_lang: 'en-US',
 								key_points: [
 									'Content words (nouns, main verbs, adjectives) carry the beat.',
-									'Function words (to, for, of, at) reduce to the soft schwa /ﾉ・ sound.',
+									'Function words (to, for, of, at) reduce to the soft schwa /ə/ sound.',
 									'Consonant-to-vowel linking makes your speech flow without choppy pauses.'
 								],
 								vocab: [
-									{ term: 'check it out', phonetic: '/tﾊλ嫐 ﾉｪt aﾊ閣/', ja: '隱ｿ縺ｹ縺ｦ縺ｿ繧九・遒ｺ隱阪☆繧・, zh: '蜴ｻ逵狗恚 / 譽譟･荳荳・, en: 'To examine or look at something with interest', example: 'Let窶冱 check it out after lunch!' },
-									{ term: 'as soon as possible', phonetic: '/ﾃｦz suﾋ刃 ﾃｦz ﾋ・ﾉ痴ﾉ冀l/', ja: '縺ｧ縺阪ｋ縺縺第掠縺・(ASAP)', zh: '蟆ｽ蠢ｫ', en: 'At the earliest possible time', example: 'Please send me the file as soon as possible.' },
-									{ term: 'figure out', phonetic: '/ﾋ・ﾉｪﾉ｡jﾉ决 aﾊ閣/', ja: '逅・ｧ｣縺吶ｋ繝ｻ隗｣豎ｺ遲悶ｒ隕九▽縺代ｋ', zh: '蠑・ｸ・･・/ 諠ｳ蜃ｺ蜉樊ｳ・, en: 'To solve a problem or understand something', example: 'We can figure out the schedule together.' }
+									{ term: 'check it out', phonetic: '/tʃɛk ɪt aʊt/', ja: '調べてみる・確認する', zh: '去看看 / 检查一下', en: 'To examine or look at something with interest', example: 'Let’s check it out after lunch!' },
+									{ term: 'as soon as possible', phonetic: '/æz suːn æz ˈpɒsəbl/', ja: 'できるだけ早く (ASAP)', zh: '尽快', en: 'At the earliest possible time', example: 'Please send me the file as soon as possible.' },
+									{ term: 'figure out', phonetic: '/ˈfɪɡjər aʊt/', ja: '理解する・解決策を見つける', zh: '弄清楚 / 想出办法', en: 'To solve a problem or understand something', example: 'We can figure out the schedule together.' }
 								],
-								homework_prompt: 'Record yourself reading the 3 example sentences aloud focusing on linking consonant-to-vowel sounds, or write 3 sentences using today窶冱 phrasal expressions.'
+								homework_prompt: 'Record yourself reading the 3 example sentences aloud focusing on linking consonant-to-vowel sounds, or write 3 sentences using today’s phrasal expressions.'
 							},
 							{
 								id: 'ee_102',
@@ -327,11 +327,11 @@
 								key_points: [
 									'For /l/, press the tip of your tongue firmly behind your upper front teeth.',
 									'For /r/, curl or bunch your tongue back without touching the roof of your mouth and round your lips slightly.',
-									'For /ﾎｸ/ and /ﾃｰ/ (TH), gently place the tip of your tongue between your teeth and blow air continuously.'
+									'For /θ/ and /ð/ (TH), gently place the tip of your tongue between your teeth and blow air continuously.'
 								],
 								vocab: [
-									{ term: 'light vs. right', phonetic: '/laﾉｪt/ vs. /raﾉｪt/', ja: '蜈峨・霆ｽ縺・(L) vs. 蜿ｳ繝ｻ豁｣縺励＞ (R)', zh: '蜈・(L) vs. 蜿ｳ/豁｣遑ｮ (R)', en: 'Minimal pair contrast for tongue tip placement', example: 'Turn right at the next traffic light.' },
-									{ term: 'thoroughly', phonetic: '/ﾋ夷ｸﾊ罫ﾉ冤i/', ja: '蠕ｹ蠎慕噪縺ｫ繝ｻ蜊∝・縺ｫ', zh: '蠖ｻ蠎募慍 / 螳悟・蝨ｰ', en: 'In a detailed and complete manner', example: 'She reviewed the proposal thoroughly.' }
+									{ term: 'light vs. right', phonetic: '/laɪt/ vs. /raɪt/', ja: '光・軽い (L) vs. 右・正しい (R)', zh: '光 (L) vs. 右/正确 (R)', en: 'Minimal pair contrast for tongue tip placement', example: 'Turn right at the next traffic light.' },
+									{ term: 'thoroughly', phonetic: '/ˈθʌrəli/', ja: '徹底的に・十分に', zh: '彻底地 / 完全地', en: 'In a detailed and complete manner', example: 'She reviewed the proposal thoroughly.' }
 								],
 								homework_prompt: 'Practice the minimal pairs (light/right, glass/grass, sink/think) 5 times each and submit a short reflection on which sound felt hardest.'
 							},
@@ -346,11 +346,11 @@
 								key_points: [
 									'Avoid adding an extra "uh" sound after final consonants like "good", "work", or "keep".',
 									'For /v/, gently touch your lower lip to your upper teeth and vibrate; for /w/, round your lips into a tight circle.',
-									'Distinguish short tense/lax vowel pairs such as /iﾋ・ (sheep) vs. /ﾉｪ/ (ship).'
+									'Distinguish short tense/lax vowel pairs such as /iː/ (sheep) vs. /ɪ/ (ship).'
 								],
 								vocab: [
-									{ term: 'world vs. word', phonetic: '/wﾉ慷甚ld/ vs. /wﾉ慷甚d/', ja: '荳也阜 vs. 險闡・, zh: '荳也阜 (/ld/蟆ｾ髻ｳ) vs. 蜊戊ｯ・(/d/蟆ｾ髻ｳ)', en: 'Contrast presence of dark L before final D', example: 'This word is famous around the world.' },
-									{ term: 'valuable', phonetic: '/ﾋ・ﾃｦljuﾉ冀l/', ja: '萓｡蛟､縺ｮ縺ゅｋ繝ｻ雋ｴ驥阪↑', zh: '螳晁ｴｵ逧・/ 譛我ｻｷ蛟ｼ逧・(豕ｨ諢城ｦ夜浹 /v/)', en: 'Worth a great deal of importance', example: 'Thank you for your valuable feedback.' }
+									{ term: 'world vs. word', phonetic: '/wɜːrld/ vs. /wɜːrd/', ja: '世界 vs. 言葉', zh: '世界 (/ld/尾音) vs. 单词 (/d/尾音)', en: 'Contrast presence of dark L before final D', example: 'This word is famous around the world.' },
+									{ term: 'valuable', phonetic: '/ˈvæljuəbl/', ja: '価値のある・貴重な', zh: '宝贵的 / 有价值的 (注意首音 /v/)', en: 'Worth a great deal of importance', example: 'Thank you for your valuable feedback.' }
 								],
 								homework_prompt: 'Write or record 3 sentences using words ending in -ld, -nd, and -st, paying special attention to clean final consonants.'
 							},
@@ -360,14 +360,14 @@
 								type: 'quiz',
 								duration: '20 min',
 								summary: 'Learn the "Answer + Add a Detail + Ask Back" formula so English conversations never feel awkward or one-sided.',
-								shadowing_text: 'It has been a busy week, hasn窶冲 it? I actually just got back from Osaka. Have you ever visited there?',
+								shadowing_text: 'It has been a busy week, hasn’t it? I actually just got back from Osaka. Have you ever visited there?',
 								shadowing_lang: 'en-US',
 								key_points: [
-									'Never stop at just "Yes" or "Fine, thank you"窶蚤lways add one extra piece of context.',
+									'Never stop at just "Yes" or "Fine, thank you"—always add one extra piece of context.',
 									'Use follow-up bridges like "How about you?" or "What brought you into that field?"'
 								],
 								vocab: [
-									{ term: 'How has your week been going?', phonetic: '/haﾊ・hﾃｦz jﾊ緩决 wiﾋ震 bﾉｪn ﾋ伊｡oﾊ緩ｪﾅ・', ja: '莉企ｱ縺ｯ縺ｩ繧薙↑隱ｿ蟄舌〒縺吶°・・, zh: '菴霑吝捉霑・ｾ玲惹ｹ域ｷ・・, en: 'Natural, friendly opener with colleagues or friends', example: 'Hey Sarah! How has your week been going so far?' }
+									{ term: 'How has your week been going?', phonetic: '/haʊ hæz jʊər wiːk bɪn ˈɡoʊɪŋ/', ja: '今週はどんな調子ですか？', zh: '你这周过得怎么样？', en: 'Natural, friendly opener with colleagues or friends', example: 'Hey Sarah! How has your week been going so far?' }
 								],
 								homework_prompt: 'Write a 4-line self-introduction and small-talk dialogue using the "Answer + Detail + Ask Back" technique.'
 							}
@@ -375,7 +375,7 @@
 					},
 					{
 						id: 'ee_mod_2',
-						title: 'Module 2: Thinking in English 窶・Core Grammar & Sentence Architecture',
+						title: 'Module 2: Thinking in English — Core Grammar & Sentence Architecture',
 						items: [
 							{
 								id: 'ee_201',
@@ -390,7 +390,7 @@
 									'Modifiers flow from specific to general at the end: [Manner] -> [Place] -> [Time].'
 								],
 								vocab: [
-									{ term: 'discuss (no "about")', phonetic: '/dﾉｪﾋ・kﾊ茎/', ja: '縲懊↓縺､縺・※隧ｱ縺怜粋縺・ｼ遺ｻabout縺ｯ荳崎ｦ・ｼ・, zh: '隶ｨ隶ｺ譟蝉ｺ具ｼ育峩謗･蜉螳ｾ隸ｭ・御ｸ榊刈 about・・, en: 'Transitive verb meaning to talk about something', example: 'We discussed the budget during the meeting.' }
+									{ term: 'discuss (no "about")', phonetic: '/dɪˈskʌs/', ja: '〜について話し合う（※aboutは不要）', zh: '讨论某事（直接加宾语，不加 about）', en: 'Transitive verb meaning to talk about something', example: 'We discussed the budget during the meeting.' }
 								],
 								homework_prompt: 'Describe what you did yesterday in 3 sentences using strict [Who + Action + Object + Place + Time] word order.'
 							},
@@ -407,7 +407,7 @@
 									'Use "a/an" when introducing a single countable item for the first time.'
 								],
 								vocab: [
-									{ term: 'a piece of advice', phonetic: '/ﾉ・piﾋ尽 ﾉ况 ﾉ囘ﾋ・aﾉｪs/', ja: '縺ｲ縺ｨ縺､縺ｮ繧｢繝峨ヰ繧､繧ｹ・・dvice縺ｯ荳榊庄邂怜錐隧橸ｼ・, zh: '荳譚｡蟒ｺ隶ｮ・・dvice荳ｺ荳榊庄謨ｰ蜷崎ｯ搾ｼ・, en: 'Counting expression for uncountable "advice"', example: 'My mentor gave me a great piece of advice.' }
+									{ term: 'a piece of advice', phonetic: '/ə piːs əv ədˈvaɪs/', ja: 'ひとつのアドバイス（adviceは不可算名詞）', zh: '一条建议（advice为不可数名词）', en: 'Counting expression for uncountable "advice"', example: 'My mentor gave me a great piece of advice.' }
 								],
 								homework_prompt: 'Write 4 sentences contrasting "a/an" (first mention) and "the" (shared specific reference).'
 							},
@@ -424,7 +424,7 @@
 									'Present Perfect (have/has + past participle) bridges the past to right now.'
 								],
 								vocab: [
-									{ term: 'so far / up to now', phonetic: '/soﾊ・fﾉ騨甚/', ja: '縺薙ｌ縺ｾ縺ｧ縺ｮ縺ｨ縺薙ｍ・育樟蝨ｨ螳御ｺ・→逶ｸ諤ｧ謚懃ｾ､・・, zh: '蛻ｰ逶ｮ蜑堺ｸｺ豁｢・亥ｸｸ荳守鴫蝨ｨ螳梧・譌ｶ霑樒畑・・, en: 'Until the present moment', example: 'We have completed three modules so far.' }
+									{ term: 'so far / up to now', phonetic: '/soʊ fɑːr/', ja: 'これまでのところ（現在完了と相性抜群）', zh: '到目前为止（常与现在完成时连用）', en: 'Until the present moment', example: 'We have completed three modules so far.' }
 								],
 								homework_prompt: 'Write 2 sentences about your life using Present Perfect ("I have...") and 2 sentences about your plans for next week.'
 							},
@@ -440,7 +440,7 @@
 									'Combine clear time markers with accurate tense transitions.'
 								],
 								vocab: [],
-								homework_prompt: 'Write a 5窶・ sentence paragraph about a recent trip, hobby, or work achievement for personalized teacher correction.'
+								homework_prompt: 'Write a 5–6 sentence paragraph about a recent trip, hobby, or work achievement for personalized teacher correction.'
 							}
 						]
 					},
@@ -460,7 +460,7 @@
 									'Past-tense modals (Could you / Would it be possible) sound much more polite than direct commands.'
 								],
 								vocab: [
-									{ term: 'if that works for you', phonetic: '/ﾉｪf ﾃｰﾃｦt wﾉ慷甚ks fﾉ藩甚 juﾋ・', ja: '繧ゅ＠縺秘・蜷医′繧医ｍ縺励￠繧後・', zh: '螯よ棡謔ｨ驍｣霎ｹ譁ｹ萓ｿ逧・ｯ・, en: 'Polite check to confirm convenience', example: 'Let窶冱 meet at 3 PM, if that works for you.' }
+									{ term: 'if that works for you', phonetic: '/ɪf ðæt wɜːrks fɔːr juː/', ja: 'もしご都合がよろしければ', zh: '如果您那边方便的话', en: 'Polite check to confirm convenience', example: 'Let’s meet at 3 PM, if that works for you.' }
 								],
 								homework_prompt: 'Rewrite a direct request ("Send me the invoice today. Change the meeting to Friday.") into a polite 3-sentence professional email.'
 							},
@@ -473,10 +473,10 @@
 								shadowing_text: 'I completely see where you are coming from. At the same time, have we considered the timeline for the launch?',
 								shadowing_lang: 'en-US',
 								key_points: [
-									'Acknowledge first ("That窶冱 a great point..."), then pivot ("...on the other hand...").'
+									'Acknowledge first ("That’s a great point..."), then pivot ("...on the other hand...").'
 								],
 								vocab: [
-									{ term: 'see where you窶决e coming from', phonetic: '/siﾋ・wﾉ嵋决 jﾊ緩决 ﾋ・ﾊ稽ﾉｪﾅ・frﾊ稽/', ja: '縺ゅ↑縺溘・諢丞峙繝ｻ遶句ｴ繧堤炊隗｣縺吶ｋ', zh: '逅・ｧ｣菴逧・・蜿醍せ/逵区ｳ・, en: 'To understand someone窶冱 perspective', example: 'I see where you窶决e coming from, and I agree with the goal.' }
+									{ term: 'see where you’re coming from', phonetic: '/siː wɛər jʊər ˈkʌmɪŋ frʌm/', ja: 'あなたの意図・立場を理解する', zh: '理解你的出发点/看法', en: 'To understand someone’s perspective', example: 'I see where you’re coming from, and I agree with the goal.' }
 								],
 								homework_prompt: 'Choose a topic (e.g., remote work vs. office work) and write a 3-sentence balanced opinion.'
 							},
@@ -492,7 +492,7 @@
 									'Use "Could we possibly..." when asking for special arrangements.'
 								],
 								vocab: [
-									{ term: 'on the side', phonetic: '/ﾉ地 ﾃｰﾉ・saﾉｪd/', ja: '蛻･豺ｻ縺医〒・医た繝ｼ繧ｹ繧・ラ繝ｬ繝・す繝ｳ繧ｰ縺ｪ縺ｩ・・, zh: '蜿ｦ螟冶｣・惠譌∬ｾｹ・磯・豎∫ｭ会ｼ・, en: 'Served in a separate dish rather than mixed in', example: 'Could I get the sauce on the side, please?' }
+									{ term: 'on the side', phonetic: '/ɒn ðə saɪd/', ja: '別添えで（ソースやドレッシングなど）', zh: '另外装在旁边（酱汁等）', en: 'Served in a separate dish rather than mixed in', example: 'Could I get the sauce on the side, please?' }
 								],
 								homework_prompt: 'Write a short roleplay dialogue ordering a meal with one special customization and asking for the check.'
 							}
@@ -516,15 +516,15 @@
 								type: 'lesson',
 								duration: '30 min',
 								summary: 'Master the 5 crisp Japanese vowels (a, i, u, e, o), mora timing, and how High-Low pitch accent distinguishes words like hashi (chopsticks vs. bridge).',
-								shadowing_text: '縺翫・繧医≧縺斐＊縺・∪縺吶ゅｏ縺溘＠縺ｯ譌･譛ｬ隱槭ｒ縺ｹ繧薙″繧・≧縺励※縺・∪縺吶ゅ←縺・◇繧医ｍ縺励￥縺翫・縺後＞縺励∪縺吶・,
+								shadowing_text: 'おはようございます。わたしは日本語をべんきょうしています。どうぞよろしくおねがいします。',
 								shadowing_lang: 'ja-JP',
 								key_points: [
 									'Japanese is mora-timed: every character beat gets equal length.',
-									'Notice the pitch drop: 縺ｯ縺・(HA-shi = chopsticks) vs. 縺ｯ縺・(ha-SHI = bridge).'
+									'Notice the pitch drop: はし (HA-shi = chopsticks) vs. はし (ha-SHI = bridge).'
 								],
 								vocab: [
-									{ term: '縺翫・繧医≧縺斐＊縺・∪縺・(Ohayou gozaimasu)', phonetic: '縺翫・縺ｯ繝ｻ繧医・縺・・縺斐・縺悶・縺・・縺ｾ繝ｻ縺・, en: 'Good morning (polite)', ja: '譛昴・荳∝ｯｧ縺ｪ謖ｨ諡ｶ', zh: '譌ｩ荳雁･ｽ・域噴隸ｭ・・, example: '蜈育函縲√♀縺ｯ繧医≧縺斐＊縺・∪縺呻ｼ・(Good morning, teacher!)' },
-									{ term: '繧医ｍ縺励￥縺翫・縺後＞縺励∪縺・(Yoroshiku onegaishimasu)', phonetic: '繧医・繧阪・縺励・縺上・縺翫・縺ｭ繝ｻ縺後・縺・・縺励・縺ｾ繝ｻ縺・, en: 'Nice to meet you / Please treat me well', ja: '閾ｪ蟾ｱ邏ｹ莉九ｄ縺企｡倥＞縺ｮ邨舌・縺ｮ險闡・, zh: '隸ｷ螟壼・辣ｧ', example: '縺ｯ縺倥ａ縺ｾ縺励※縲ゅｈ繧阪＠縺上♀縺ｭ縺後＞縺励∪縺吶・ }
+									{ term: 'おはようございます (Ohayou gozaimasu)', phonetic: 'お・は・よ・う・ご・ざ・い・ま・す', en: 'Good morning (polite)', ja: '朝の丁寧な挨拶', zh: '早上好（敬语）', example: '先生、おはようございます！ (Good morning, teacher!)' },
+									{ term: 'よろしくおねがいします (Yoroshiku onegaishimasu)', phonetic: 'よ・ろ・し・く・お・ね・が・い・し・ま・す', en: 'Nice to meet you / Please treat me well', ja: '自己紹介やお願いの結びの言葉', zh: '请多关照', example: 'はじめまして。よろしくおねがいします。' }
 								],
 								homework_prompt: 'Practice reading the shadowing script aloud with even mora beats, and write your name + 3 favorite Japanese words in Hiragana.'
 							},
@@ -533,18 +533,18 @@
 								title: '1.2 Katakana for Real-World Menus, Travel & Loanwords',
 								type: 'lesson',
 								duration: '25 min',
-								summary: 'Decode Katakana quickly by grouping look-alike characters (繧ｷ shi vs. 繝・tsu, 繧ｽ so vs. 繝ｳ n) and reading authentic Tokyo cafﾃｩ menus.',
-								shadowing_text: '繝帙ャ繝医さ繝ｼ繝偵・縺ｨ繝√・繧ｺ繧ｱ繝ｼ繧ｭ繧偵・縺ｨ縺､縺壹▽縺上□縺輔＞縲ゅけ繝ｬ繧ｸ繝・ヨ繧ｫ繝ｼ繝峨・縺､縺九∴縺ｾ縺吶°・・,
+								summary: 'Decode Katakana quickly by grouping look-alike characters (シ shi vs. ツ tsu, ソ so vs. ン n) and reading authentic Tokyo café menus.',
+								shadowing_text: 'ホットコーヒーとチーズケーキをひとつずつください。クレジットカードはつかえますか？',
 								shadowing_lang: 'ja-JP',
 								key_points: [
-									'For 繧ｷ (shi) and 繝ｳ (n), strokes align more horizontally and sweep up.',
-									'For 繝・(tsu) and 繧ｽ (so), strokes align more vertically and sweep down.'
+									'For シ (shi) and ン (n), strokes align more horizontally and sweep up.',
+									'For ツ (tsu) and ソ (so), strokes align more vertically and sweep down.'
 								],
 								vocab: [
-									{ term: '繧ｳ繝ｼ繝偵・ (Kﾅ紘ﾄｫ)', phonetic: '繧ｳ繝ｻ繝ｼ繝ｻ繝偵・繝ｼ', en: 'Coffee', ja: '迴育栖', zh: '蜥門複', example: '繧｢繧､繧ｹ繧ｳ繝ｼ繝偵・繧偵￥縺縺輔＞縲・(Iced coffee, please.)' },
-									{ term: '縲懊ｒ縺上□縺輔＞ (...wo kudasai)', phonetic: '縲懊ｒ 縺上□縺輔＞', en: 'Please give me [item] (used when ordering)', ja: '豕ｨ譁・ｄ雋ｷ縺・黄縺ｮ螳夂分陦ｨ迴ｾ', zh: '隸ｷ扈呎・窶ｦ窶ｦ', example: '繝｡繝九Η繝ｼ繧偵￥縺縺輔＞縲・(The menu, please.)' }
+									{ term: 'コーヒー (Kōhī)', phonetic: 'コ・ー・ヒ・ー', en: 'Coffee', ja: '珈琲', zh: '咖啡', example: 'アイスコーヒーをください。 (Iced coffee, please.)' },
+									{ term: '〜をください (...wo kudasai)', phonetic: '〜を ください', en: 'Please give me [item] (used when ordering)', ja: '注文や買い物の定番表現', zh: '请给我……', example: 'メニューをください。 (The menu, please.)' }
 								],
-								homework_prompt: 'Write your full name, your home country, and 3 cafﾃｩ items you love in Katakana.'
+								homework_prompt: 'Write your full name, your home country, and 3 café items you love in Katakana.'
 							},
 							{
 								id: 'js_103',
@@ -552,15 +552,15 @@
 								type: 'lesson',
 								duration: '30 min',
 								summary: 'Build your first complete Japanese sentences using "[Topic] wa [Noun] desu" and drop redundant pronouns ("watashi wa") like a native speaker.',
-								shadowing_text: '縺ｯ縺倥ａ縺ｾ縺励※縲√い繝ｬ繝・け繧ｹ縺ｧ縺吶ゅい繝｡繝ｪ繧ｫ縺九ｉ譚･縺ｾ縺励◆縲ゅ＠繧・∩縺ｯ譏逕ｻ縺ｨ譌・｡後〒縺吶ゅ←縺・◇繧医ｍ縺励￥縺翫・縺後＞縺励∪縺吶・,
+								shadowing_text: 'はじめまして、アレックスです。アメリカから来ました。しゅみは映画と旅行です。どうぞよろしくおねがいします。',
 								shadowing_lang: 'ja-JP',
 								key_points: [
-									'Once it is obvious you are talking about yourself, omit "繧上◆縺励・" (watashi wa).',
-									'Add "縺・ (ka) to the end of a polite sentence to turn it into a question.'
+									'Once it is obvious you are talking about yourself, omit "わたしは" (watashi wa).',
+									'Add "か" (ka) to the end of a polite sentence to turn it into a question.'
 								],
 								vocab: [
-									{ term: '縲懊°繧画擂縺ｾ縺励◆ (...kara kimashita)', phonetic: '縲懊°繧・縺阪∪縺励◆', en: 'I came from [Country/City] / I am from...', ja: '蜃ｺ霄ｫ蝨ｰ繧剃ｼ昴∴繧玖｡ｨ迴ｾ', zh: '謌第擂閾ｪ窶ｦ窶ｦ', example: '繧ｫ繝翫ム縺九ｉ譚･縺ｾ縺励◆縲・(I am from Canada.)' },
-									{ term: '縺励ｅ縺ｿ (Shumi)', phonetic: '雜｣蜻ｳ (縺励ｅ繝ｻ縺ｿ)', en: 'Hobby / Interest', ja: '雜｣蜻ｳ', zh: '蜈ｴ雜｣辷ｱ螂ｽ', example: '縺励ｅ縺ｿ縺ｯ繧｢繝九Γ縺ｨ譁咏炊縺ｧ縺吶・(My hobbies are anime and cooking.)' }
+									{ term: '〜から来ました (...kara kimashita)', phonetic: '〜から きました', en: 'I came from [Country/City] / I am from...', ja: '出身地を伝える表現', zh: '我来自……', example: 'カナダから来ました。 (I am from Canada.)' },
+									{ term: 'しゅみ (Shumi)', phonetic: '趣味 (しゅ・み)', en: 'Hobby / Interest', ja: '趣味', zh: '兴趣爱好', example: 'しゅみはアニメと料理です。 (My hobbies are anime and cooking.)' }
 								],
 								homework_prompt: 'Write or record your own 4-sentence Jikoshoukai (greeting, name, where you are from, and your hobbies).'
 							},
@@ -570,15 +570,15 @@
 								type: 'quiz',
 								duration: '15 min',
 								summary: 'Check your mastery of Hiragana, Katakana, telling time, and asking prices (Ikura desu ka?).',
-								shadowing_text: '縺吶∩縺ｾ縺帙ｓ縲√％繧後・縺・￥繧峨〒縺吶°・・縺懊ｓ縺ｶ縺ｧ荳牙鴻莠皮卆蜀・〒縺吶・,
+								shadowing_text: 'すみません、これはいくらですか？ ぜんぶで三千五百円です。',
 								shadowing_lang: 'ja-JP',
 								key_points: [
 									'Watch out for sound changes in numbers: 300 = san-byaku, 600 = rop-pyaku, 800 = hap-pyaku.'
 								],
 								vocab: [
-									{ term: '縺薙ｌ縺ｯ縺・￥繧峨〒縺吶°・・(Kore wa ikura desu ka?)', phonetic: '縺薙ｌ縺ｯ 縺・￥繧・縺ｧ縺吶°', en: 'How much is this?', ja: '蛟､谿ｵ繧貞ｰ九・繧玖｡ｨ迴ｾ', zh: '隸ｷ髣ｮ霑吩ｸｪ螟壼ｰ鷹蝶・・, example: '縺吶∩縺ｾ縺帙ｓ縲√％縺ｮ縺九・繧薙・縺・￥繧峨〒縺吶°・・ }
+									{ term: 'これはいくらですか？ (Kore wa ikura desu ka?)', phonetic: 'これは いくら ですか', en: 'How much is this?', ja: '値段を尋ねる表現', zh: '请问这个多少钱？', example: 'すみません、このかばんはいくらですか？' }
 								],
-								homework_prompt: 'Write 3 shopping questions asking the price of items using 縺薙ｌ (this), 縺昴ｌ (that), and 縺ゅｌ (that over there).'
+								homework_prompt: 'Write 3 shopping questions asking the price of items using これ (this), それ (that), and あれ (that over there).'
 							}
 						]
 					},
@@ -588,20 +588,20 @@
 						items: [
 							{
 								id: 'js_201',
-								title: '2.1 Mastering Particles (縺ｯ wa, 縺・ga, 繧・wo, 縺ｫ ni, 縺ｧ de) Without Confusion',
+								title: '2.1 Mastering Particles (は wa, が ga, を wo, に ni, で de) Without Confusion',
 								type: 'lesson',
 								duration: '40 min',
-								summary: 'Think of particles as GPS tags attached after each word: 縺ｯ sets the topic, 繧・marks the direct object, 縺ｫ points to destination/time, and 縺ｧ marks location of action.',
-								shadowing_text: '縺ゅ＠縺溘・譛昴∽ｸ・凾縺ｫ貂玖ｰｷ縺ｮ繧ｫ繝輔ぉ縺ｧ蜿九□縺｡縺ｨ譛昴＃縺ｯ繧薙ｒ鬟溘∋縺ｾ縺吶・,
+								summary: 'Think of particles as GPS tags attached after each word: は sets the topic, を marks the direct object, に points to destination/time, and で marks location of action.',
+								shadowing_text: 'あしたの朝、七時に渋谷のカフェで友だちと朝ごはんを食べます。',
 								shadowing_lang: 'ja-JP',
 								key_points: [
-									'縺ｫ (ni) = Specific point in time, destination, or static location.',
-									'縺ｧ (de) = Where an active event happens or the means/tool used.'
+									'に (ni) = Specific point in time, destination, or static location.',
+									'で (de) = Where an active event happens or the means/tool used.'
 								],
 								vocab: [
-									{ term: '繧ｫ繝輔ぉ縺ｧ (Kafe de) vs. 繧ｫ繝輔ぉ縺ｫ (Kafe ni)', phonetic: '縺ｧ (action spot) vs. 縺ｫ (destination)', en: 'At the cafﾃｩ (doing an action) vs. To the cafﾃｩ (moving toward)', ja: '蜍穂ｽ懊・蝣ｴ謇縲後〒縲阪→遘ｻ蜍輔・逹轤ｹ縲後↓縲・, zh: '蝨ｨ蜥門複鬥・vs. 蜴ｻ蜥門複鬥・, example: '繧ｫ繝輔ぉ縺ｫ陦後″縺ｾ縺吶ゅき繝輔ぉ縺ｧ譛ｬ繧定ｪｭ縺ｿ縺ｾ縺吶・ }
+									{ term: 'カフェで (Kafe de) vs. カフェに (Kafe ni)', phonetic: 'で (action spot) vs. に (destination)', en: 'At the café (doing an action) vs. To the café (moving toward)', ja: '動作の場所「で」と移動の着点「に」', zh: '在咖啡馆 vs. 去咖啡馆', example: 'カフェに行きます。カフェで本を読みます。' }
 								],
-								homework_prompt: 'Write 3 sentences describing your daily routine using time + 縺ｫ, place + 縺ｧ, and object + 繧・'
+								homework_prompt: 'Write 3 sentences describing your daily routine using time + に, place + で, and object + を.'
 							},
 							{
 								id: 'js_202',
@@ -609,48 +609,48 @@
 								type: 'lesson',
 								duration: '35 min',
 								summary: 'Classify Godan (u-verbs), Ichidan (ru-verbs), and irregular verbs across Present, Past, and Negative.',
-								shadowing_text: '縺阪・縺・・螟懊∵律譛ｬ隱槭・譏逕ｻ繧定ｦ九∪縺励◆縲ゅ→縺ｦ繧ゅ♀繧ゅ＠繧阪°縺｣縺溘〒縺呻ｼ・,
+								shadowing_text: 'きのうの夜、日本語の映画を見ました。とてもおもしろかったです！',
 								shadowing_lang: 'ja-JP',
 								key_points: [
-									'-縺ｾ縺・(-masu) = Present/Future | -縺ｾ縺帙ｓ (-masen) = Negative | -縺ｾ縺励◆ (-mashita) = Past.',
-									'Use -縺ｾ縺帙ｓ縺・(-masen ka?) to warmly invite someone: 縺・▲縺励ｇ縺ｫ陦後″縺ｾ縺帙ｓ縺具ｼ・
+									'-ます (-masu) = Present/Future | -ません (-masen) = Negative | -ました (-mashita) = Past.',
+									'Use -ませんか (-masen ka?) to warmly invite someone: いっしょに行きませんか？'
 								],
 								vocab: [
-									{ term: '縺・▲縺励ｇ縺ｫ縲懊∪縺帙ｓ縺具ｼ・(Issho ni ...masen ka?)', phonetic: '縺・▲縺励ｇ縺ｫ 縲懊∪縺帙ｓ縺・, en: 'Why don窶冲 we [verb] together?', ja: '荳∝ｯｧ縺ｪ隱倥＞縺ｮ陦ｨ迴ｾ', zh: '隕∽ｸ崎ｦ∽ｸ襍ｷ窶ｦ窶ｦ・・, example: '騾ｱ譛ｫ縲√＞縺｣縺励ｇ縺ｫ繝ｩ繝ｼ繝｡繝ｳ繧帝｣溘∋縺ｾ縺帙ｓ縺具ｼ・ }
+									{ term: 'いっしょに〜ませんか？ (Issho ni ...masen ka?)', phonetic: 'いっしょに 〜ませんか', en: 'Why don’t we [verb] together?', ja: '丁寧な誘いの表現', zh: '要不要一起……？', example: '週末、いっしょにラーメンを食べませんか？' }
 								],
 								homework_prompt: 'Write 2 sentences about what you did last weekend (-mashita) and 1 sentence inviting ShuShu to do something (-masen ka).'
 							},
 							{
 								id: 'js_203',
-								title: '2.3 The Magic of Te-Form: Polite Requests (縲懊※縺上□縺輔＞) & Ongoing Actions (縲懊※縺・∪縺・',
+								title: '2.3 The Magic of Te-Form: Polite Requests (〜てください) & Ongoing Actions (〜ています)',
 								type: 'lesson',
 								duration: '45 min',
-								summary: 'Unlock polite requests, linking multiple actions in sequence, asking permission (縲懊※繧ゅ＞縺・〒縺吶°), and ongoing states.',
-								shadowing_text: '縺吶∩縺ｾ縺帙ｓ縲√ｂ縺・＞縺｡縺ｩ繧・▲縺上ｊ隧ｱ縺励※縺上□縺輔＞縲ゅ％縺薙↓蜷榊燕繧呈嶌縺・※繧ゅ＞縺・〒縺吶°・・,
+								summary: 'Unlock polite requests, linking multiple actions in sequence, asking permission (〜てもいいですか), and ongoing states.',
+								shadowing_text: 'すみません、もういちどゆっくり話してください。ここに名前を書いてもいいですか？',
 								shadowing_lang: 'ja-JP',
 								key_points: [
-									'Ichidan (ru-verbs): drop 繧・and add 縺ｦ (鬟溘∋繧・-> 鬟溘∋縺ｦ).',
-									'Godan shortcut: 縺・・縺､繝ｻ繧・-> 縺｣縺ｦ | 繧繝ｻ縺ｶ繝ｻ縺ｬ -> 繧薙〒 | 縺・-> 縺・※ | 縺・-> 縺・〒 | 縺・-> 縺励※.'
+									'Ichidan (ru-verbs): drop る and add て (食べる -> 食べて).',
+									'Godan shortcut: う・つ・る -> って | む・ぶ・ぬ -> んで | く -> いて | ぐ -> いで | す -> して.'
 								],
 								vocab: [
-									{ term: '繧・▲縺上ｊ隧ｱ縺励※縺上□縺輔＞ (Yukkuri hanashite kudasai)', phonetic: '繧・▲縺上ｊ 縺ｯ縺ｪ縺励※ 縺上□縺輔＞', en: 'Please speak slowly', ja: '繧・▲縺上ｊ隧ｱ縺吶ｈ縺・♀鬘倥＞縺吶ｋ陦ｨ迴ｾ', zh: '隸ｷ諷｢荳轤ｹ隸ｴ', example: '縺吶∩縺ｾ縺帙ｓ縲√ｂ縺・☆縺薙＠繧・▲縺上ｊ隧ｱ縺励※縺上□縺輔＞縲・ },
-									{ term: '縲懊※繧ゅ＞縺・〒縺吶°・・(...temo ii desu ka?)', phonetic: '縲懊※繧・縺・＞縺ｧ縺吶°', en: 'May I [do action]?', ja: '險ｱ蜿ｯ繧呈ｱゅａ繧玖｡ｨ迴ｾ', zh: '謌大庄莉･窶ｦ窶ｦ蜷暦ｼ・, example: '縺薙％縺ｧ縺励ｃ縺励ｓ繧呈聴縺｣縺ｦ繧ゅ＞縺・〒縺吶°・・ }
+									{ term: 'ゆっくり話してください (Yukkuri hanashite kudasai)', phonetic: 'ゆっくり はなして ください', en: 'Please speak slowly', ja: 'ゆっくり話すようお願いする表現', zh: '请慢一点说', example: 'すみません、もうすこしゆっくり話してください。' },
+									{ term: '〜てもいいですか？ (...temo ii desu ka?)', phonetic: '〜ても いいですか', en: 'May I [do action]?', ja: '許可を求める表現', zh: '我可以……吗？', example: 'ここでしゃしんを撮ってもいいですか？' }
 								],
-								homework_prompt: 'Convert 5 verbs into Te-form and write 3 sentences: one request (縲懊※縺上□縺輔＞), one permission check (縲懊※繧ゅ＞縺・〒縺吶°), and one ongoing action (縲懊※縺・∪縺・.'
+								homework_prompt: 'Convert 5 verbs into Te-form and write 3 sentences: one request (〜てください), one permission check (〜てもいいですか), and one ongoing action (〜ています).'
 							},
 							{
 								id: 'js_204',
 								title: '2.4 Ordering in Izakayas, Counters & Navigating Train Stations',
 								type: 'assignment',
 								duration: '25 min',
-								summary: 'Master the universal counters (縺ｲ縺ｨ縺､, 縺ｵ縺溘▽, 縺ｿ縺｣縺､ / 荳莠ｺ, 莠御ｺｺ) and real dialogues for restaurants and trains.',
-								shadowing_text: '縺吶∩縺ｾ縺帙ｓ縲∽ｺ御ｺｺ縺ｧ縺吶ら函繝薙・繝ｫ繧剃ｺ後▽縺ｨ縲∵椌雎・ｒ荳縺､縺翫・縺後＞縺励∪縺吶ゅ♀莨夊ｨ医ｒ縺翫・縺後＞縺励∪縺吶・,
+								summary: 'Master the universal counters (ひとつ, ふたつ, みっつ / 一人, 二人) and real dialogues for restaurants and trains.',
+								shadowing_text: 'すみません、二人です。生ビールを二つと、枝豆を一つおねがいします。お会計をおねがいします。',
 								shadowing_lang: 'ja-JP',
 								key_points: [
-									'Native numbers (縺ｲ縺ｨ縺､ to 縺ｨ縺・ work for almost any general item on a menu!'
+									'Native numbers (ひとつ to とお) work for almost any general item on a menu!'
 								],
 								vocab: [
-									{ term: '縺贋ｼ夊ｨ医ｒ縺翫・縺後＞縺励∪縺・(O-kaikei wo onegaishimasu)', phonetic: '縺翫°縺・￠縺・繧・縺翫・縺後＞縺励∪縺・, en: 'Check / bill, please', ja: '繝ｬ繧ｹ繝医Λ繝ｳ縺ｧ莨夊ｨ医ｒ鬆ｼ繧陦ｨ迴ｾ', zh: '鮗ｻ辜ｦ荵ｰ蜊・扈楢ｴｦ', example: '縺吶∩縺ｾ縺帙ｓ縲√♀莨夊ｨ医ｒ縺翫・縺後＞縺励∪縺吶・ }
+									{ term: 'お会計をおねがいします (O-kaikei wo onegaishimasu)', phonetic: 'おかいけい を おねがいします', en: 'Check / bill, please', ja: 'レストランで会計を頼む表現', zh: '麻烦买单/结账', example: 'すみません、お会計をおねがいします。' }
 								],
 								homework_prompt: 'Write a short restaurant dialogue where you enter a restaurant with a friend, state your party size, order 2 dishes, and ask for the check.'
 							}
@@ -666,47 +666,47 @@
 								type: 'lesson',
 								duration: '35 min',
 								summary: 'Read station signs, menus, and daily messages effortlessly by breaking Kanji into meaningful radicals.',
-								shadowing_text: '譚ｱ莠ｬ鬧・・蛹怜哨縺ｧ莨壹＞縺ｾ縺励ｇ縺・ゆｻ頑律縺ｮ螟ｩ豌励・縺ｨ縺ｦ繧り憶縺・〒縺吶・縲・,
+								shadowing_text: '東京駅の北口で会いましょう。今日の天気はとても良いですね。',
 								shadowing_lang: 'ja-JP',
 								key_points: [
 									'Kun-yomi appears when a Kanji stands alone or has trailing Hiragana; On-yomi appears in multi-Kanji compounds.'
 								],
 								vocab: [
-									{ term: '鬧・・蛹怜哨繝ｻ蜊怜哨 (Eki / Kitaguchi / Minamiguchi)', phonetic: '縺医″ 繝ｻ 縺阪◆縺舌■ 繝ｻ 縺ｿ縺ｪ縺ｿ縺舌■', en: 'Station / North Exit / South Exit', ja: '鬧・→蜃ｺ蜿｣縺ｮ貍｢蟄・, zh: '霓ｦ遶・/ 蛹怜哨 / 蜊怜哨', example: '譁ｰ螳ｿ鬧・・蜊怜哨縺ｫ縺・∪縺吶・ }
+									{ term: '駅・北口・南口 (Eki / Kitaguchi / Minamiguchi)', phonetic: 'えき ・ きたぐち ・ みなみぐち', en: 'Station / North Exit / South Exit', ja: '駅と出口の漢字', zh: '车站 / 北口 / 南口', example: '新宿駅の南口にいます。' }
 								],
-								homework_prompt: 'Write 3 sentences using today窶冱 directional and time Kanji (莉頑律, 譏取律, 鬧・ 譚ｱ, 隘ｿ, 蜊・ 蛹・ 鬟・ 鬟ｲ).'
+								homework_prompt: 'Write 3 sentences using today’s directional and time Kanji (今日, 明日, 駅, 東, 西, 南, 北, 食, 飲).'
 							},
 							{
 								id: 'js_302',
-								title: '3.2 Sounding Natural: Aizuchi (Active Listening) & Sentence-Ending Particles (縺ｭ, 繧・',
+								title: '3.2 Sounding Natural: Aizuchi (Active Listening) & Sentence-Ending Particles (ね, よ)',
 								type: 'lesson',
 								duration: '30 min',
-								summary: 'Learn warm active-listening cues (縺昴≧縺ｧ縺吶・, 縺ｪ繧九⊇縺ｩ, 縺ｸ縺茨ｼ・ and emotional nuance particles.',
-								shadowing_text: '縺ｸ縺医√◎縺・↑繧薙〒縺吶°・√↑繧九⊇縺ｩ縲√◎繧後・縺ｨ縺ｦ繧ゅ∋繧薙ｊ縺ｧ縺吶・縲ゅｏ縺溘＠繧ゆｽｿ縺｣縺ｦ縺ｿ縺溘＞縺ｧ縺吶・,
+								summary: 'Learn warm active-listening cues (そうですね, なるほど, へえ！) and emotional nuance particles.',
+								shadowing_text: 'へえ、そうなんですか！なるほど、それはとてもべんりですね。わたしも使ってみたいです。',
 								shadowing_lang: 'ja-JP',
 								key_points: [
-									'縺ｭ (ne) seeks shared agreement ("isn窶冲 it?"); 繧・(yo) shares new information.'
+									'ね (ne) seeks shared agreement ("isn’t it?"); よ (yo) shares new information.'
 								],
 								vocab: [
-									{ term: '縺ｪ繧九⊇縺ｩ縲√◎縺・〒縺吶・ (Naruhodo, sou desu ne)', phonetic: '縺ｪ繧九⊇縺ｩ縲√◎縺・〒縺吶・', en: 'I see, that makes sense / Indeed!', ja: '逶ｸ謇九・隧ｱ縺ｫ蜈ｱ諢溘・邏榊ｾ励☆繧狗嶌讒・, zh: '蜴滓擂螯よｭ､・檎｡ｮ螳樊弍霑呎ｷ蜻｢', example: '縺ｪ繧九⊇縺ｩ・√◎縺・＞縺・э蜻ｳ縺ｪ繧薙〒縺吶・縲・ }
+									{ term: 'なるほど、そうですね (Naruhodo, sou desu ne)', phonetic: 'なるほど、そうですね', en: 'I see, that makes sense / Indeed!', ja: '相手の話に共感・納得する相槌', zh: '原来如此，确实是这样呢', example: 'なるほど！そういう意味なんですね。' }
 								],
-								homework_prompt: 'Write a 4-line conversation with a Japanese friend where you use at least two aizuchi expressions and both 縺ｭ and 繧・'
+								homework_prompt: 'Write a 4-line conversation with a Japanese friend where you use at least two aizuchi expressions and both ね and よ.'
 							},
 							{
 								id: 'js_303',
-								title: '3.3 Expressing Desires (縲懊◆縺・, Thoughts (縲懊→諤昴＞縺ｾ縺・ & Polite Keigo Foundations',
+								title: '3.3 Expressing Desires (〜たい), Thoughts (〜と思います) & Polite Keigo Foundations',
 								type: 'lesson',
 								duration: '35 min',
 								summary: 'Share your dreams, opinions, and future goals while understanding polite customer/workplace Keigo.',
-								shadowing_text: '譚･蟷ｴ縺ｮ譏･縲∵律譛ｬ縺ｸ陦後▲縺ｦ譯懊ｒ隕九◆縺・→諤昴▲縺ｦ縺・∪縺吶ゅ％繧後°繧峨ｂ讌ｽ縺励￥譌･譛ｬ隱槭ｒ邯壹￠縺ｦ縺・″縺ｾ縺励ｇ縺・ｼ・,
+								shadowing_text: '来年の春、日本へ行って桜を見たいと思っています。これからも楽しく日本語を続けていきましょう！',
 								shadowing_lang: 'ja-JP',
 								key_points: [
-									'Take the -masu stem and add -縺溘＞縺ｧ縺・(-tai desu) to express "I want to [verb]".'
+									'Take the -masu stem and add -たいです (-tai desu) to express "I want to [verb]".'
 								],
 								vocab: [
-									{ term: '縲懊◆縺・→諤昴▲縺ｦ縺・∪縺・(...tai to omotte imasu)', phonetic: '縲懊◆縺・縺ｨ 縺翫ｂ縺｣縺ｦ 縺・∪縺・, en: 'I have been wanting/planning to...', ja: '邯咏ｶ夂噪縺ｪ蟶梧悍繧・ｨ育判繧定｡ｨ縺呵｡ｨ迴ｾ', zh: '謌台ｸ逶ｴ諠ｳ隕・謇鍋ｮ冷ｦ窶ｦ', example: '譌･譛ｬ縺ｧ蜒阪″縺溘＞縺ｨ諤昴▲縺ｦ縺・∪縺吶・ }
+									{ term: '〜たいと思っています (...tai to omotte imasu)', phonetic: '〜たい と おもって います', en: 'I have been wanting/planning to...', ja: '継続的な希望や計画を表す表現', zh: '我一直想要/打算……', example: '日本で働きたいと思っています。' }
 								],
-								homework_prompt: 'Write 3 sentences sharing what you want to do or visit in Japan (縲懊◆縺・〒縺・ and what you think about learning Japanese so far (縲懊→諤昴＞縺ｾ縺・.'
+								homework_prompt: 'Write 3 sentences sharing what you want to do or visit in Japan (〜たいです) and what you think about learning Japanese so far (〜と思います).'
 							}
 						]
 					}
@@ -723,7 +723,7 @@
 				progress_title: 'Your Personalized Progress',
 				completed_of: '{done} of {total} active lessons completed',
 				core_curriculum: 'My Core Curriculum',
-				core_subtitle: 'Tailored to your pace 窶・lessons not needed for your goals have been streamlined.',
+				core_subtitle: 'Tailored to your pace — lessons not needed for your goals have been streamlined.',
 				custom_additions: 'Personal Focus & Bonus Materials',
 				custom_subtitle: 'Hand-picked lessons and practice exercises added specifically for you.',
 				teacher_notes: 'Instructor Feedback & Study Plan',
@@ -732,20 +732,20 @@
 				review_lesson: 'Review',
 				badge_current: 'Up Next',
 				badge_custom: 'Added for You',
-				no_custom_items: 'No extra supplemental tasks right now 窶・focus on your current core module!',
-				back_to_portal: '竊・Back to My Curriculum Dashboard',
+				no_custom_items: 'No extra supplemental tasks right now — focus on your current core module!',
+				back_to_portal: '← Back to My Curriculum Dashboard',
 				lesson_overview: 'Lesson Goal & Key Points',
 				shadowing_studio: 'Audio Pronunciation & Shadowing Studio',
-				listen_natural: '笆ｶ Listen (1.0x Natural Speed)',
-				listen_slow: '世 Listen (0.75x Slow Study Speed)',
-				stop_audio: '竢ｹ Stop',
+				listen_natural: '▶ Listen (1.0x Natural Speed)',
+				listen_slow: '🐢 Listen (0.75x Slow Study Speed)',
+				stop_audio: '⏹ Stop',
 				vocab_section: 'Key Expressions & Vocabulary Breakdown',
 				homework_section: 'Homework & Practice Submission',
 				homework_placeholder: 'Write your practice sentences, answers, or paste a voice recording link here for your teacher...',
 				submit_homework_btn: 'Save & Submit Homework',
-				homework_saved_msg: '笨・Homework submitted! Your instructor will review it.',
-				mark_complete_next: '笨・Mark Lesson Complete & Continue 竊・,
-				already_completed_btn: '笨・Completed 窶・Go to Next Lesson 竊・,
+				homework_saved_msg: '✓ Homework submitted! Your instructor will review it.',
+				mark_complete_next: '✓ Mark Lesson Complete & Continue →',
+				already_completed_btn: '✓ Completed — Go to Next Lesson →',
 				landing_badge: 'Personalized Online Language Academy',
 				landing_hero_title: 'A Language Curriculum Built Around How You Learn.',
 				landing_hero_sub: 'Log in to access your customized self-paced syllabus, pronunciation drills, and 1-on-1 instructor feedback.',
@@ -754,104 +754,104 @@
 				programs_heading: 'Our Two Signature Language Programs',
 				booking_card_title: '1-on-1 Live Lesson & Booking',
 				next_session_label: 'Next Scheduled 1-on-1 Session',
-				join_meeting_btn: '磁 Join 1-on-1 Video Classroom',
-				book_session_btn: '套 Book / Reschedule 1-on-1 Lesson'
+				join_meeting_btn: '🎥 Join 1-on-1 Video Classroom',
+				book_session_btn: '📅 Book / Reschedule 1-on-1 Lesson'
 			},
 			ja: {
-				welcome_back: '縺雁ｸｰ繧翫↑縺輔＞縲＋name}縺輔ｓ・・,
-				your_program: '蜿苓ｬ帑ｸｭ縺ｮ繝励Ο繧ｰ繝ｩ繝',
-				start_date: '髢句ｧ区律',
-				pace_label: '蟄ｦ鄙偵・繝ｼ繧ｹ',
-				progress_title: '縺ゅ↑縺溘・蟄ｦ鄙帝ｲ謐礼憾豕・,
-				completed_of: '蜈ｨ{total}繝ｬ繝・せ繝ｳ荳ｭ {done}繝ｬ繝・せ繝ｳ螳御ｺ・,
-				core_curriculum: '蟆ら畑繧ｳ繧｢繝ｻ繧ｫ繝ｪ繧ｭ繝･繝ｩ繝',
-				core_subtitle: '縺ゅ↑縺溘・逶ｮ讓吶ｄ繝ｬ繝吶Ν縺ｫ蜷医ｏ縺帙※譛驕ｩ蛹悶＆繧後◆繧ｫ繝ｪ繧ｭ繝･繝ｩ繝縺ｧ縺吶・,
-				custom_additions: '縺ゅ↑縺溷ｰら畑縺ｮ迚ｹ蛻･霑ｽ蜉繝ｬ繝・せ繝ｳ繝ｻ隱ｲ鬘・,
-				custom_subtitle: '隰帛ｸｫ縺後≠縺ｪ縺溘・蠑ｱ轤ｹ陬懷ｼｷ繧・岼讓咎＃謌舌・縺溘ａ縺ｫ迚ｹ蛻･縺ｫ霑ｽ蜉縺励◆謨呎攝縺ｧ縺吶・,
-				teacher_notes: '隰帛ｸｫ縺九ｉ縺ｮ繧｢繝峨ヰ繧､繧ｹ繝ｻ蟄ｦ鄙偵・繝ｩ繝ｳ',
-				continue_lesson: '邯壹″縺九ｉ蟄ｦ鄙偵☆繧・,
-				start_lesson: '髢句ｧ九☆繧・,
-				review_lesson: '蠕ｩ鄙偵☆繧・,
-				badge_current: '迴ｾ蝨ｨ縺ｮ繝ｬ繝・せ繝ｳ',
-				badge_custom: '蛟句挨霑ｽ蜉',
-				no_custom_items: '迴ｾ蝨ｨ縲∬ｿｽ蜉縺ｮ迚ｹ蛻･隱ｲ鬘後・縺ゅｊ縺ｾ縺帙ｓ縲ゅさ繧｢繝ｻ繧ｫ繝ｪ繧ｭ繝･繝ｩ繝繧帝ｲ繧√∪縺励ｇ縺・ｼ・,
-				back_to_portal: '竊・繝槭う繝ｻ繧ｫ繝ｪ繧ｭ繝･繝ｩ繝荳隕ｧ縺ｫ謌ｻ繧・,
-				lesson_overview: '繝ｬ繝・せ繝ｳ縺ｮ蟄ｦ鄙堤岼讓吶→驥崎ｦ√・繧､繝ｳ繝・,
-				shadowing_studio: '逋ｺ髻ｳ繝ｻ繧ｷ繝｣繝峨・繧､繝ｳ繧ｰ邱ｴ鄙偵せ繧ｿ繧ｸ繧ｪ',
-				listen_natural: '笆ｶ 繝翫メ繝･繝ｩ繝ｫ騾溷ｺｦ縺ｧ閨ｴ縺・(1.0x)',
-				listen_slow: '世 繧・▲縺上ｊ騾溷ｺｦ縺ｧ閨ｴ縺・(0.75x)',
-				stop_audio: '竢ｹ 蛛懈ｭ｢',
-				vocab_section: '驥崎ｦ√ヵ繝ｬ繝ｼ繧ｺ繝ｻ隱槫ｽ吶Μ繧ｹ繝・,
-				homework_section: '隱ｲ鬘後・螳ｿ鬘後・謠仙・繝懊ャ繧ｯ繧ｹ',
-				homework_placeholder: '縺薙％縺ｫ闍ｱ菴懈枚繧・ｷｴ鄙偵・蝗樒ｭ斐√∪縺溘・髻ｳ螢ｰ骭ｲ髻ｳ縺ｮ繝ｪ繝ｳ繧ｯ繧貞・蜉帙＠縺ｦ隰帛ｸｫ縺ｫ謠仙・縺励※縺上□縺輔＞...',
-				submit_homework_btn: '隱ｲ鬘後ｒ菫晏ｭ倥・謠仙・縺吶ｋ',
-				homework_saved_msg: '笨・隱ｲ鬘後ｒ謠仙・縺励∪縺励◆・∬ｬ帛ｸｫ縺檎｢ｺ隱阪＠縺ｦ繝輔ぅ繝ｼ繝峨ヰ繝・け縺励∪縺吶・,
-				mark_complete_next: '笨・縺薙・繝ｬ繝・せ繝ｳ繧貞ｮ御ｺ・＠縺ｦ谺｡縺ｸ騾ｲ繧 竊・,
-				already_completed_btn: '笨・螳御ｺ・ｸ医∩ 窶・谺｡縺ｮ繝ｬ繝・せ繝ｳ縺ｸ騾ｲ繧 竊・,
-				landing_badge: '螳悟・蛟句挨譛驕ｩ蛹悶・繧ｪ繝ｳ繝ｩ繧､繝ｳ隱槫ｭｦ繧｢繧ｫ繝・Α繝ｼ',
-				landing_hero_title: '荳莠ｺ縺ｲ縺ｨ繧翫・逶ｮ讓吶→繝壹・繧ｹ縺ｫ蟇・ｊ豺ｻ縺・√≠縺ｪ縺溘□縺代・隱槫ｭｦ繧ｫ繝ｪ繧ｭ繝･繝ｩ繝縲・,
-				landing_hero_sub: '繝ｭ繧ｰ繧､繝ｳ縺励※縲√≠縺ｪ縺溷ｰら畑縺ｫ繧ｫ繧ｹ繧ｿ繝槭う繧ｺ縺輔ｌ縺溘Ξ繝・せ繝ｳ繝ｻ逋ｺ髻ｳ繝峨Μ繝ｫ繝ｻ隰帛ｸｫ縺九ｉ縺ｮ繝輔ぅ繝ｼ繝峨ヰ繝・け縺ｫ繧｢繧ｯ繧ｻ繧ｹ縺励∪縺励ｇ縺・・,
-				login_box_title: '蜿苓ｬ帷函繝昴・繧ｿ繝ｫ 繝ｭ繧ｰ繧､繝ｳ',
-				login_box_sub: '荳九・繧ｵ繝ｳ繝励Ν蜿苓ｬ帷函繧偵け繝ｪ繝・け縺吶ｋ縺ｨ縲∝推逕溷ｾ偵・蟆ら畑繝槭う繝壹・繧ｸ縺ｸ繝ｭ繧ｰ繧､繝ｳ縺励◆逕ｻ髱｢繧堤｢ｺ隱阪〒縺阪∪縺呻ｼ・,
-				programs_heading: '2縺､縺ｮ蟆る摩隱槫ｭｦ繝励Ο繧ｰ繝ｩ繝',
-				booking_card_title: '1蟇ｾ1 繧ｪ繝ｳ繝ｩ繧､繝ｳ謗域･ｭ繝ｻ莠育ｴ・,
-				next_session_label: '谺｡蝗槭・1蟇ｾ1繝ｬ繝・せ繝ｳ莠亥ｮ・,
-				join_meeting_btn: '磁 繧ｪ繝ｳ繝ｩ繧､繝ｳ謨吝ｮ､・・oom/Meet・峨↓蜈･螳､',
-				book_session_btn: '套 谺｡蝗槭・1蟇ｾ1繝ｬ繝・せ繝ｳ繧剃ｺ育ｴ・・螟画峩縺吶ｋ'
+				welcome_back: 'お帰りなさい、{name}さん！',
+				your_program: '受講中のプログラム',
+				start_date: '開始日',
+				pace_label: '学習ペース',
+				progress_title: 'あなたの学習進捗状況',
+				completed_of: '全{total}レッスン中 {done}レッスン完了',
+				core_curriculum: '専用コア・カリキュラム',
+				core_subtitle: 'あなたの目標やレベルに合わせて最適化されたカリキュラムです。',
+				custom_additions: 'あなた専用の特別追加レッスン・課題',
+				custom_subtitle: '講師があなたの弱点補強や目標達成のために特別に追加した教材です。',
+				teacher_notes: '講師からのアドバイス・学習プラン',
+				continue_lesson: '続きから学習する',
+				start_lesson: '開始する',
+				review_lesson: '復習する',
+				badge_current: '現在のレッスン',
+				badge_custom: '個別追加',
+				no_custom_items: '現在、追加の特別課題はありません。コア・カリキュラムを進めましょう！',
+				back_to_portal: '← マイ・カリキュラム一覧に戻る',
+				lesson_overview: 'レッスンの学習目標と重要ポイント',
+				shadowing_studio: '発音・シャドーイング練習スタジオ',
+				listen_natural: '▶ ナチュラル速度で聴く (1.0x)',
+				listen_slow: '🐢 ゆっくり速度で聴く (0.75x)',
+				stop_audio: '⏹ 停止',
+				vocab_section: '重要フレーズ・語彙リスト',
+				homework_section: '課題・宿題の提出ボックス',
+				homework_placeholder: 'ここに英作文や練習の回答、または音声録音のリンクを入力して講師に提出してください...',
+				submit_homework_btn: '課題を保存・提出する',
+				homework_saved_msg: '✓ 課題を提出しました！講師が確認してフィードバックします。',
+				mark_complete_next: '✓ このレッスンを完了して次へ進む →',
+				already_completed_btn: '✓ 完了済み — 次のレッスンへ進む →',
+				landing_badge: '完全個別最適化のオンライン語学アカデミー',
+				landing_hero_title: '一人ひとりの目標とペースに寄り添う、あなただけの語学カリキュラム。',
+				landing_hero_sub: 'ログインして、あなた専用にカスタマイズされたレッスン・発音ドリル・講師からのフィードバックにアクセスしましょう。',
+				login_box_title: '受講生ポータル ログイン',
+				login_box_sub: '下のサンプル受講生をクリックすると、各生徒の専用マイページへログインした画面を確認できます：',
+				programs_heading: '2つの専門語学プログラム',
+				booking_card_title: '1対1 オンライン授業・予約',
+				next_session_label: '次回の1対1レッスン予定',
+				join_meeting_btn: '🎥 オンライン教室（Zoom/Meet）に入室',
+				book_session_btn: '📅 次回の1対1レッスンを予約・変更する'
 			},
 			zh: {
-				welcome_back: '谺｢霑主屓譚･・鶏name}・・,
-				your_program: '謔ｨ逧・ｸ灘ｱ櫁ｯｾ遞玖ｮ｡蛻・,
-				start_date: '蜈･蟄ｦ譌･譛・,
-				pace_label: '蟄ｦ荵霑帛ｺｦ螳画賜',
-				progress_title: '謔ｨ逧・ｸｪ諤ｧ蛹門ｭｦ荵霑帛ｺｦ',
-				completed_of: '蟾ｲ螳梧・ {done} / {total} 闃ょｮ壼宛隸ｾ譌ｶ',
-				core_curriculum: '謌醍噪譬ｸ蠢・ｯｾ遞句､ｧ郤ｲ',
-				core_subtitle: '譬ｹ謐ｮ謔ｨ逧・ｭｦ荵闃ょ･城㍼霄ｫ螳壼宛・悟ｷｲ荳ｺ謔ｨ邊ｾ邂荳榊ｿ・ｦ∫噪蜀・ｮｹ縲・,
-				custom_additions: '荳灘ｱ槫ｼｺ蛹紋ｸ手｡･蜈・蕗譚・,
-				custom_subtitle: '閠∝ｸ域ｹ謐ｮ謔ｨ逧・ｸｪ莠ｺ髴豎ら音蛻ｫ豺ｻ蜉逧・ｼｺ蛹也ｻ・ｹ荳手ｾ・ｯｼ襍・侭縲・,
-				teacher_notes: '蟇ｼ蟶亥ｯ・ｯｭ荳主ｭｦ荵蟒ｺ隶ｮ',
-				continue_lesson: '扈ｧ扈ｭ蟄ｦ荵',
-				start_lesson: '蠑蟋句ｭｦ荵',
-				review_lesson: '螟堺ｹ',
-				badge_current: '蠖灘燕霑帛ｺｦ',
-				badge_custom: '荳灘ｱ槫刈隸ｾ',
-				no_custom_items: '逶ｮ蜑肴ｲ｡譛蛾｢晏､也噪陦･蜈・ｻｻ蜉｡・瑚ｯｷ荳捺ｳｨ莠主ｽ灘燕逧・ｸ蠢・黒蜈・ｼ・,
-				back_to_portal: '竊・霑泌屓謌醍噪隸ｾ遞句､ｧ郤ｲ荳ｻ鬘ｵ',
-				lesson_overview: '譛ｬ隸ｾ蟄ｦ荵逶ｮ譬・ｸ取ｸ蠢・ｦ∫せ',
-				shadowing_studio: '蜿鷹浹遉ｺ闌・ｸ手ｷ溯ｯｻ扈・ｹ (Shadowing)',
-				listen_natural: '笆ｶ 豁｣蟶ｸ隸ｭ騾滓眺謾ｾ (1.0x)',
-				listen_slow: '世 諷｢騾溯ｷ溯ｯｻ謦ｭ謾ｾ (0.75x)',
-				stop_audio: '竢ｹ 蛛懈ｭ｢',
-				vocab_section: '譬ｸ蠢・ｯ肴ｱ・ｸ朱ｫ倬｢題｡ｨ霎ｾ隗｣譫・,
-				homework_section: '隸ｾ蜷惹ｽ應ｸ壻ｸ守ｻ・ｹ謠蝉ｺ､',
-				homework_placeholder: '隸ｷ蝨ｨ豁､霎灘・謔ｨ逧・蜿･扈・ｹ縲∽ｽ應ｸ壼屓遲費ｼ梧・邊倩ｴｴ蠖暮浹體ｾ謗･謠蝉ｺ､扈呵∝ｸ・..',
-				submit_homework_btn: '菫晏ｭ伜ｹｶ謠蝉ｺ､菴應ｸ・,
-				homework_saved_msg: '笨・菴應ｸ壼ｷｲ謌仙粥謠蝉ｺ､・∝ｯｼ蟶亥ｰ・ｸｺ謔ｨ謇ｹ謾ｹ荳守せ隸・・,
-				mark_complete_next: '笨・譬・ｮｰ譛ｬ隸ｾ蟾ｲ螳梧・蟷ｶ霑帛・荳倶ｸ隸ｾ 竊・,
-				already_completed_btn: '笨・蟾ｲ螳梧・ 窶・蜑榊ｾ荳倶ｸ隸ｾ 竊・,
-				landing_badge: '驥剰ｺｫ螳壼宛逧・惠郤ｿ隸ｭ險蟄ｦ髯｢',
-				landing_hero_title: '荳灘ｱ樔ｺ取お逧・ｭｦ荵闃ょ･擾ｼ碁㍼霄ｫ螳壼宛逧・ｯｭ險霑幃亳隸ｾ遞九・,
-				landing_hero_sub: '逋ｻ蠖墓お逧・ｭｦ蜻倩ｴｦ謌ｷ・悟叉蜿ｯ蠑蜷ｯ荳ｪ諤ｧ蛹冶ｯｾ遞句､ｧ郤ｲ縲∝書髻ｳ蠑ｺ蛹也ｻ・ｹ荳主ｯｼ蟶井ｸ蟇ｹ荳蜿埼ｦ医・,
-				login_box_title: '蟄ｦ蜻倅ｸｭ蠢・匳蠖・,
-				login_box_sub: '轤ｹ蜃ｻ荳区婿莉ｻ諢丞ｭｦ蜻俶｡｣譯茨ｼ悟叉蜿ｯ讓｡諡溽匳蠖募ｹｶ霑帛・隸･蟄ｦ蜻倡噪荳灘ｱ槫ｮ壼宛荳ｻ鬘ｵ・・,
-				programs_heading: '荳､螟ｧ譬ｸ蠢・ｮ壼宛隸ｭ險隸ｾ遞・,
-				booking_card_title: '1蟇ｹ1 蝨ｨ郤ｿ遘∵蕗隸ｾ荳朱｢・ｺｦ',
-				next_session_label: '荳倶ｸ闃・1蟇ｹ1 逶ｴ謦ｭ隸ｾ譌ｶ髣ｴ',
-				join_meeting_btn: '磁 霑帛・ 1蟇ｹ1 隗・｢第蕗螳､ (Zoom/Meet)',
-				book_session_btn: '套 鬚・ｺｦ / 隹・紛 1蟇ｹ1 隸ｾ譌ｶ'
+				welcome_back: '欢迎回来，{name}！',
+				your_program: '您的专属课程计划',
+				start_date: '入学日期',
+				pace_label: '学习进度安排',
+				progress_title: '您的个性化学习进度',
+				completed_of: '已完成 {done} / {total} 节定制课时',
+				core_curriculum: '我的核心课程大纲',
+				core_subtitle: '根据您的学习节奏量身定制，已为您精简不必要的内容。',
+				custom_additions: '专属强化与补充教材',
+				custom_subtitle: '老师根据您的个人需求特别添加的强化练习与辅导资料。',
+				teacher_notes: '导师寄语与学习建议',
+				continue_lesson: '继续学习',
+				start_lesson: '开始学习',
+				review_lesson: '复习',
+				badge_current: '当前进度',
+				badge_custom: '专属加课',
+				no_custom_items: '目前没有额外的补充任务，请专注于当前的核心单元！',
+				back_to_portal: '← 返回我的课程大纲主页',
+				lesson_overview: '本课学习目标与核心要点',
+				shadowing_studio: '发音示范与跟读练习 (Shadowing)',
+				listen_natural: '▶ 正常语速播放 (1.0x)',
+				listen_slow: '🐢 慢速跟读播放 (0.75x)',
+				stop_audio: '⏹ 停止',
+				vocab_section: '核心词汇与高频表达解析',
+				homework_section: '课后作业与练习提交',
+				homework_placeholder: '请在此输入您的造句练习、作业回答，或粘贴录音链接提交给老师...',
+				submit_homework_btn: '保存并提交作业',
+				homework_saved_msg: '✓ 作业已成功提交！导师将为您批改与点评。',
+				mark_complete_next: '✓ 标记本课已完成并进入下一课 →',
+				already_completed_btn: '✓ 已完成 — 前往下一课 →',
+				landing_badge: '量身定制的在线语言学院',
+				landing_hero_title: '专属于您的学习节奏，量身定制的语言进阶课程。',
+				landing_hero_sub: '登录您的学员账户，即可开启个性化课程大纲、发音强化练习与导师一对一反馈。',
+				login_box_title: '学员中心登录',
+				login_box_sub: '点击下方任意学员档案，即可模拟登录并进入该学员的专属定制主页：',
+				programs_heading: '两大核心定制语言课程',
+				booking_card_title: '1对1 在线私教课与预约',
+				next_session_label: '下一节 1对1 直播课时间',
+				join_meeting_btn: '🎥 进入 1对1 视频教室 (Zoom/Meet)',
+				book_session_btn: '📅 预约 / 调整 1对1 课时'
 			}
 		};
 
 		const STUDENTS = {
 			kenji: {
-				name: 'Kenji Sato (菴占陸 蛛･蜿ｸ)',
+				name: 'Kenji Sato (佐藤 健司)',
 				program_id: 'english_express',
 				ui_lang: 'ja',
 				start_date: '2026-10-15',
-				pace_label: 'Accelerated (3x/week) 窶｢ Pronunciation Focus',
-				next_session: 'Thu, Dec 4 窶｢ 19:30 JST (Zoom Room A)',
-				teacher_notes: '邏譎ｴ繧峨＠縺・・繝ｼ繧ｹ縺ｧ縺呻ｼ´esson 1.3・井ｸｭ蝗ｽ隱櫁ｩｱ閠・髄縺醍匱髻ｳ・峨・繧ｹ繧ｭ繝・・縺励※OK縺ｧ縺吶ゆｻ企ｱ縺ｯ縲・.1 闍ｱ隱槭・隱樣・阪→縲∫音蛻･縺ｫ霑ｽ蜉縺励◆縲軍縺ｨL縺ｮ繝ｪ繧ｹ繝九Φ繧ｰ蠑ｷ蛹悶ラ繝ｪ繝ｫ縲阪ｒ驥咲せ逧・↓騾ｲ繧√∪縺励ｇ縺・・,
+				pace_label: 'Accelerated (3x/week) • Pronunciation Focus',
+				next_session: 'Thu, Dec 4 • 19:30 JST (Zoom Room A)',
+				teacher_notes: '素晴らしいペースです！Lesson 1.3（中国語話者向け発音）はスキップしてOKです。今週は「2.1 英語の語順」と、特別に追加した「RとLのリスニング強化ドリル」を重点的に進めましょう。',
 				excluded_items: ['ee_103'],
 				completed_ids: ['ee_101', 'ee_102', 'ee_104'],
 				current_item: 'ee_201',
@@ -860,25 +860,25 @@
 					'ee_101': { content: '1. Let us check it out right away!\n2. I will send the schedule as soon as possible.', submitted_at: '2026-10-18 19:20' }
 				},
 				custom_items: [
-					{ id: 'custom_0', title: 'Special Drill: R vs. L Minimal Pairs Shadowing Audio', note: '1譌･5蛻・√す繝｣繝峨・繧､繝ｳ繧ｰ邱ｴ鄙偵ｒ陦後＞縺ｾ縺励ｇ縺・・ },
-					{ id: 'custom_1', title: 'IT & Engineering Vocabulary Flashcards (Custom Deck)', note: '縺贋ｻ穂ｺ九〒菴ｿ縺・恭隱櫁｡ｨ迴ｾ繝ｪ繧ｹ繝医〒縺吶・ }
+					{ id: 'custom_0', title: 'Special Drill: R vs. L Minimal Pairs Shadowing Audio', note: '1日5分、シャドーイング練習を行いましょう。' },
+					{ id: 'custom_1', title: 'IT & Engineering Vocabulary Flashcards (Custom Deck)', note: 'お仕事で使う英語表現リストです。' }
 				]
 			},
 			meilin: {
-				name: 'Mei Lin (譫・鄒守軸)',
+				name: 'Mei Lin (林 美玲)',
 				program_id: 'english_express',
 				ui_lang: 'zh',
 				start_date: '2026-11-01',
-				pace_label: 'Business Intensive 窶｢ Flexible Schedule',
-				next_session: 'Fri, Dec 5 窶｢ 20:00 CST (Zoom Room B)',
-				teacher_notes: '鄒守軸菴螂ｽ・∵・蟾ｲ扈丈ｸｺ菴蜈榊悉莠・宙蟇ｹ譌･隸ｭ豈崎ｯｭ閠・噪 1.2 隸ｾ譌ｶ・悟ｹｶ荳ｺ菴鬚晏､匁ｷｻ蜉莠・膚蜉｡驍ｮ莉ｶ蜀吩ｽ懈ｨ｡譚ｿ荳主・隸榊ｼｺ蛹也ｻ・ｹ縲ら岼蜑崎ｯｷ扈ｧ扈ｭ 1.3 隸ｾ譌ｶ逧・ｭｦ荵・・,
+				pace_label: 'Business Intensive • Flexible Schedule',
+				next_session: 'Fri, Dec 5 • 20:00 CST (Zoom Room B)',
+				teacher_notes: '美玲你好！我已经为你免去了针对日语母语者的 1.2 课时，并为你额外添加了商务邮件写作模板与冠词强化练习。目前请继续 1.3 课时的学习！',
 				excluded_items: ['ee_102'],
 				completed_ids: ['ee_101'],
 				current_item: 'ee_103',
 				active_lesson_id: 'ee_103',
 				homework_subs: {},
 				custom_items: [
-					{ id: 'custom_0', title: 'Bonus Module: Cross-Border Business Email Templates', note: '扈灘粋荳句捉逧・蟇ｹ1蜿｣隸ｭ隸ｾ荳襍ｷ扈・ｹ縲・ }
+					{ id: 'custom_0', title: 'Bonus Module: Cross-Border Business Email Templates', note: '结合下周的1对1口语课一起练习。' }
 				]
 			},
 			alex: {
@@ -887,14 +887,14 @@
 				ui_lang: 'en',
 				start_date: '2026-09-20',
 				pace_label: 'Gentle Pace (Special Needs / Visual Learner)',
-				next_session: 'Sat, Dec 6 窶｢ 10:00 AM EST (ShuShu Live Room)',
-				teacher_notes: 'Great job on your particles this week, Alex! Since you already mastered Hiragana and Katakana before joining, I removed Stages 1.1 and 1.2 to keep your dashboard clutter-free, and added ShuShu窶冱 Visual Particle Cheat Sheet for your review.',
+				next_session: 'Sat, Dec 6 • 10:00 AM EST (ShuShu Live Room)',
+				teacher_notes: 'Great job on your particles this week, Alex! Since you already mastered Hiragana and Katakana before joining, I removed Stages 1.1 and 1.2 to keep your dashboard clutter-free, and added ShuShu’s Visual Particle Cheat Sheet for your review.',
 				excluded_items: ['js_101', 'js_102'],
 				completed_ids: ['js_103', 'js_104', 'js_201', 'js_202'],
 				current_item: 'js_203',
 				active_lesson_id: 'js_203',
 				homework_subs: {
-					'js_201': { content: '荳・凾縺ｫ縺・■縺ｧ譛昴＃縺ｯ繧薙ｒ鬟溘∋縺ｾ縺吶ょ・譎ゅ↓髮ｻ霆翫〒莨夂､ｾ縺ｫ陦後″縺ｾ縺吶・, submitted_at: '2026-11-28 16:40' }
+					'js_201': { content: '七時にうちで朝ごはんを食べます。八時に電車で会社に行きます。', submitted_at: '2026-11-28 16:40' }
 				},
 				custom_items: [
 					{ id: 'custom_0', title: 'ShuShu Visual Color-Coded Particle Guide (PDF + Audio)', note: 'Use this visual chart alongside Stage 2.3 Te-Form practice.' },
@@ -985,7 +985,7 @@
 			const student = STUDENTS[activeStudentKey];
 			const program = PROGRAMS[student.program_id];
 
-			document.getElementById('headerUserChip').textContent = '側 ' + student.name;
+			document.getElementById('headerUserChip').textContent = '👤 ' + student.name;
 			document.getElementById('editingStudentBadge').textContent = 'Editing: ' + student.name;
 
 			document.getElementById('adminProgram').value = student.program_id;
@@ -1060,38 +1060,38 @@
 						<div style="display:flex; justify-content:flex-end; margin-bottom:16px;">
 							<div class="eduma-lang-switcher" style="background:#0f172a;">
 								<button type="button" data-set-lang="en" class="${student.ui_lang === 'en' ? 'active' : ''}">EN</button>
-								<button type="button" data-set-lang="ja" class="${student.ui_lang === 'ja' ? 'active' : ''}">譌･譛ｬ隱・/button>
-								<button type="button" data-set-lang="zh" class="${student.ui_lang === 'zh' ? 'active' : ''}">荳ｭ譁・/button>
+								<button type="button" data-set-lang="ja" class="${student.ui_lang === 'ja' ? 'active' : ''}">日本語</button>
+								<button type="button" data-set-lang="zh" class="${student.ui_lang === 'zh' ? 'active' : ''}">中文</button>
 							</div>
 						</div>
 
 						<div class="eduma-landing-hero">
 							<div>
-								<div class="eduma-portal-hero__badge">倹 ${ui.landing_badge}</div>
+								<div class="eduma-portal-hero__badge">🌐 ${ui.landing_badge}</div>
 								<h1 class="eduma-landing-hero__title">${ui.landing_hero_title}</h1>
 								<p class="eduma-landing-hero__sub">${ui.landing_hero_sub}</p>
 								<div class="eduma-landing-highlights">
-									<div class="eduma-highlight-pill">笨・100% Self-Paced & Adaptive</div>
-									<div class="eduma-highlight-pill">笨・Per-Student Custom Modules</div>
-									<div class="eduma-highlight-pill">笨・EN / 譌･譛ｬ隱・/ 荳ｭ譁・Interface</div>
+									<div class="eduma-highlight-pill">✓ 100% Self-Paced & Adaptive</div>
+									<div class="eduma-highlight-pill">✓ Per-Student Custom Modules</div>
+									<div class="eduma-highlight-pill">✓ EN / 日本語 / 中文 Interface</div>
 								</div>
 							</div>
 
 							<div class="eduma-login-card">
-								<h2 style="margin:0 0 6px; font-size:20px;">柏 ${ui.login_box_title}</h2>
+								<h2 style="margin:0 0 6px; font-size:20px;">🔐 ${ui.login_box_title}</h2>
 								<p style="margin:0 0 14px; font-size:13px; color:#64748b;">${ui.login_box_sub}</p>
 								<div style="display:flex; flex-direction:column; gap:10px;">
 									<button type="button" onclick="loginAsStudent('kenji')" class="eduma-login-btn" style="background:#2563eb; color:#fff; text-align:left; display:flex; justify-content:space-between; align-items:center;">
-										<span>・・ <strong>Kenji Sato</strong> (English Express 窶｢ 譌･譛ｬ隱・</span>
-										<span>Sign In 竊・/span>
+										<span>🇯🇵 <strong>Kenji Sato</strong> (English Express • 日本語)</span>
+										<span>Sign In →</span>
 									</button>
 									<button type="button" onclick="loginAsStudent('meilin')" class="eduma-login-btn" style="background:#1d4ed8; color:#fff; text-align:left; display:flex; justify-content:space-between; align-items:center;">
-										<span>・・ <strong>Mei Lin</strong> (English Express 窶｢ 荳ｭ譁・</span>
-										<span>Sign In 竊・/span>
+										<span>🇨🇳 <strong>Mei Lin</strong> (English Express • 中文)</span>
+										<span>Sign In →</span>
 									</button>
 									<button type="button" onclick="loginAsStudent('alex')" class="eduma-login-btn" style="background:#db2777; color:#fff; text-align:left; display:flex; justify-content:space-between; align-items:center;">
-										<span>・・ <strong>Alex Carter</strong> (Japanese with ShuShu 窶｢ EN)</span>
-										<span>Sign In 竊・/span>
+										<span>🇺🇸 <strong>Alex Carter</strong> (Japanese with ShuShu • EN)</span>
+										<span>Sign In →</span>
 									</button>
 								</div>
 							</div>
@@ -1122,7 +1122,7 @@
 					if (isDone) totalCompleted++;
 
 					const statusClass = isDone ? 'completed' : (isCurrent ? 'in-progress' : 'pending');
-					const statusIcon = isDone ? '笨・ : (isCurrent ? '笆ｶ' : '窶｢');
+					const statusIcon = isDone ? '✓' : (isCurrent ? '▶' : '•');
 					const btnLabel = isDone ? ui.review_lesson : (isCurrent ? ui.continue_lesson : ui.start_lesson);
 
 					itemsHtml += `
@@ -1135,10 +1135,10 @@
 											${item.title}
 										</a>
 										${isCurrent ? `<span class="eduma-badge eduma-badge--current">${ui.badge_current}</span>` : ''}
-										${hasHw ? `<span class="eduma-badge eduma-badge--custom">笨・HW</span>` : ''}
+										${hasHw ? `<span class="eduma-badge eduma-badge--custom">✓ HW</span>` : ''}
 									</div>
 									<div style="font-size:12px; color:var(--portal-muted);">
-										${item.type.toUpperCase()} 窶｢ ${item.duration}
+										${item.type.toUpperCase()} • ${item.duration}
 									</div>
 								</div>
 							</div>
@@ -1194,8 +1194,8 @@
 									${ui.welcome_back.replace('{name}', student.name)}
 								</h1>
 								<div class="eduma-portal-hero__meta">
-									<span>套 ${ui.start_date}: ${student.start_date}</span>
-									<span>笞｡ ${ui.pace_label}: ${student.pace_label}</span>
+									<span>📅 ${ui.start_date}: ${student.start_date}</span>
+									<span>⚡ ${ui.pace_label}: ${student.pace_label}</span>
 								</div>
 							</div>
 
@@ -1216,8 +1216,8 @@
 								<div style="margin-top:12px; text-align:right;">
 									<div class="eduma-lang-switcher">
 										<button type="button" data-set-lang="en" class="${student.ui_lang === 'en' ? 'active' : ''}">EN</button>
-										<button type="button" data-set-lang="ja" class="${student.ui_lang === 'ja' ? 'active' : ''}">譌･譛ｬ隱・/button>
-										<button type="button" data-set-lang="zh" class="${student.ui_lang === 'zh' ? 'active' : ''}">荳ｭ譁・/button>
+										<button type="button" data-set-lang="ja" class="${student.ui_lang === 'ja' ? 'active' : ''}">日本語</button>
+										<button type="button" data-set-lang="zh" class="${student.ui_lang === 'zh' ? 'active' : ''}">中文</button>
 									</div>
 								</div>
 							</div>
@@ -1228,7 +1228,7 @@
 								<div class="eduma-card">
 									<div class="eduma-card__header">
 										<div>
-											<h2 class="eduma-card__title">答 ${ui.core_curriculum}</h2>
+											<h2 class="eduma-card__title">📚 ${ui.core_curriculum}</h2>
 											<p style="margin:4px 0 0; font-size:13px; color:var(--portal-muted);">${ui.core_subtitle}</p>
 										</div>
 									</div>
@@ -1239,7 +1239,7 @@
 							<div>
 								<div class="eduma-card" style="border-top: 4px solid var(--prog-primary, #2563eb);">
 									<div class="eduma-card__header">
-										<h3 class="eduma-card__title">套 ${ui.booking_card_title}</h3>
+										<h3 class="eduma-card__title">📅 ${ui.booking_card_title}</h3>
 									</div>
 									<div style="background:var(--prog-bg-soft, #eff6ff); border-radius:10px; padding:14px; margin-bottom:14px;">
 										<div style="font-size:12px; color:var(--portal-muted); font-weight:600;">${ui.next_session_label}</div>
@@ -1258,7 +1258,7 @@
 								${student.teacher_notes ? `
 									<div class="eduma-card">
 										<div class="eduma-card__header">
-											<h3 class="eduma-card__title">町 ${ui.teacher_notes}</h3>
+											<h3 class="eduma-card__title">💬 ${ui.teacher_notes}</h3>
 										</div>
 										<div class="eduma-teacher-note">${student.teacher_notes}</div>
 									</div>
@@ -1267,7 +1267,7 @@
 								<div class="eduma-card">
 									<div class="eduma-card__header">
 										<div>
-											<h3 class="eduma-card__title">笨ｨ ${ui.custom_additions}</h3>
+											<h3 class="eduma-card__title">✨ ${ui.custom_additions}</h3>
 											<p style="margin:4px 0 0; font-size:12px; color:var(--portal-muted);">${ui.custom_subtitle}</p>
 										</div>
 									</div>
@@ -1291,7 +1291,7 @@
 			const vocabHtml = (lesson.vocab && lesson.vocab.length > 0) ? `
 				<div class="eduma-card">
 					<div class="eduma-card__header">
-						<h2 class="eduma-card__title">当 ${ui.vocab_section}</h2>
+						<h2 class="eduma-card__title">📖 ${ui.vocab_section}</h2>
 					</div>
 					<div class="eduma-vocab-grid">
 						${lesson.vocab.map(v => {
@@ -1304,10 +1304,10 @@
 											<div class="eduma-vocab-term">${v.term}</div>
 											<div class="eduma-vocab-phonetic">${v.phonetic || ''}</div>
 										</div>
-										<button type="button" class="eduma-audio-mini" onclick="speakText('${safeTerm}', '${safeShadowLang}', 0.95)">矧</button>
+										<button type="button" class="eduma-audio-mini" onclick="speakText('${safeTerm}', '${safeShadowLang}', 0.95)">🔊</button>
 									</div>
 									<div class="eduma-vocab-meaning">${meaning}</div>
-									${v.example ? `<div class="eduma-vocab-example">町 ${v.example}</div>` : ''}
+									${v.example ? `<div class="eduma-vocab-example">💬 ${v.example}</div>` : ''}
 								</div>
 							`;
 						}).join('')}
@@ -1324,8 +1324,8 @@
 							</a>
 							<div class="eduma-lang-switcher" style="background:#0f172a;">
 								<button type="button" data-set-lang="en" class="${student.ui_lang === 'en' ? 'active' : ''}">EN</button>
-								<button type="button" data-set-lang="ja" class="${student.ui_lang === 'ja' ? 'active' : ''}">譌･譛ｬ隱・/button>
-								<button type="button" data-set-lang="zh" class="${student.ui_lang === 'zh' ? 'active' : ''}">荳ｭ譁・/button>
+								<button type="button" data-set-lang="ja" class="${student.ui_lang === 'ja' ? 'active' : ''}">日本語</button>
+								<button type="button" data-set-lang="zh" class="${student.ui_lang === 'zh' ? 'active' : ''}">中文</button>
 							</div>
 						</div>
 
@@ -1333,12 +1333,12 @@
 							<div>
 								<div class="eduma-portal-hero__badge">
 									<span>${program.name}</span>
-									<span>窶｢</span>
+									<span>•</span>
 									<span>${lesson.module_title || ''}</span>
 								</div>
 								<h1 class="eduma-portal-hero__title" style="font-size:24px;">${lesson.title}</h1>
 								<div class="eduma-portal-hero__meta">
-									<span>竢ｱ ${lesson.type.toUpperCase()} 窶｢ ${lesson.duration}</span>
+									<span>⏱ ${lesson.type.toUpperCase()} • ${lesson.duration}</span>
 								</div>
 							</div>
 							<button type="button" class="eduma-btn-complete" id="btnCompleteLesson" data-lesson-id="${lesson.id}">
@@ -1350,7 +1350,7 @@
 							<div>
 								<div class="eduma-card">
 									<div class="eduma-card__header">
-										<h2 class="eduma-card__title">識 ${ui.lesson_overview}</h2>
+										<h2 class="eduma-card__title">🎯 ${ui.lesson_overview}</h2>
 									</div>
 									<p style="font-size:15px; line-height:1.65; margin-top:0;">${lesson.summary || ''}</p>
 									${(lesson.key_points && lesson.key_points.length) ? `
@@ -1363,7 +1363,7 @@
 								${lesson.shadowing_text ? `
 									<div class="eduma-card">
 										<div class="eduma-card__header">
-											<h2 class="eduma-card__title">而 ${ui.shadowing_studio}</h2>
+											<h2 class="eduma-card__title">🎧 ${ui.shadowing_studio}</h2>
 										</div>
 										<div class="eduma-shadowing-box">
 											<div class="eduma-shadowing-script">"${lesson.shadowing_text}"</div>
@@ -1388,7 +1388,7 @@
 							<div>
 								<div class="eduma-card">
 									<div class="eduma-card__header">
-										<h3 class="eduma-card__title">笨搾ｸ・${ui.homework_section}</h3>
+										<h3 class="eduma-card__title">✍️ ${ui.homework_section}</h3>
 									</div>
 									<div class="eduma-teacher-note" style="margin-bottom:16px;">
 										<strong>Assignment:</strong><br>${lesson.homework_prompt || ''}
@@ -1568,4 +1568,3 @@
 	</script>
 </body>
 </html>
-
